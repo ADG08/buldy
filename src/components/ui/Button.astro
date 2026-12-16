@@ -1,0 +1,19 @@
+---
+// Bouton du design system. Avec `href`, c'est un lien qui a l'air d'un bouton.
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'button'> & {
+  /** primary = gel violet (une seule par zone) · mint = gel menthe · ghost = discret · danger = supprimer */
+  variant?: 'default' | 'primary' | 'mint' | 'ghost' | 'danger';
+  small?: boolean;
+  href?: string;
+};
+const { variant = 'default', small = false, href, class: className, ...rest } = Astro.props;
+const classes = ['btn', variant !== 'default' && variant, small && 'small', className];
+---
+
+{href ? (
+  <a href={href} class:list={classes} title={rest.title} id={rest.id}><slot /></a>
+) : (
+  <button type="button" class:list={classes} {...rest}><slot /></button>
+)}

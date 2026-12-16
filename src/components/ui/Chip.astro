@@ -1,0 +1,7 @@
+---
+// Pastille de préréglage : une petite bille de couleur + un nom. Même HTML que le studio (components/markup.ts).
+import { chip } from '../markup';
+interface Props { color: string; label: string }
+---
+
+<Fragment set:html={chip(Astro.props)} />

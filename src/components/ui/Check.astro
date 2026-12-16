@@ -1,0 +1,7 @@
+---
+// Case à cocher avec son libellé. À mettre dans un <div class="checks">.
+interface Props { label: string; k?: string; checked?: boolean }
+const { label, k, checked = false } = Astro.props;
+---
+
+<label><input type="checkbox" data-k={k} checked={checked} /> {label}</label>

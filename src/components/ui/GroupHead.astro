@@ -1,0 +1,7 @@
+---
+// En-tête de groupe d'agents. Même HTML que le studio (components/markup.ts).
+import { groupHead } from '../markup';
+interface Props { name: string; count: number; open?: boolean }
+---
+
+<Fragment set:html={groupHead(Astro.props)} />

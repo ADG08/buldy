@@ -1,0 +1,6 @@
+---
+interface Props { label: string; k?: string; value?: string; show?: string }
+const { label, k, value, show } = Astro.props;
+---
+
+<div class="row" data-show={show}><label>{label}</label><input type="color" data-k={k} value={value} /></div>

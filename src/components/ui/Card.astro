@@ -1,0 +1,15 @@
+---
+// Plaque de verre. Une seule par zone : jamais de verre sur du verre.
+// flat : carte à plat, en papier, sans flou, pour tout ce qui défile (listes, doc), là où le verre ferait ramer le navigateur.
+interface Props {
+  as?: 'div' | 'section' | 'aside' | 'main' | 'figure';
+  id?: string;
+  class?: string;
+  style?: string;
+  iris?: boolean;
+  flat?: boolean;
+}
+const { as: Tag = 'div', id, class: className, style, iris = false, flat = false } = Astro.props;
+---
+
+<Tag class:list={['card', className, { 'card-iris': iris, 'card-flat': flat }]} id={id} style={style}><slot /></Tag>

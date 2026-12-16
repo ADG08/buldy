@@ -1,0 +1,19 @@
+---
+// Sélecteur segmenté avec pastille qui glisse.
+// Dans le studio, `k` le relie à l'état (le moteur gère le clic). Avec `local`, il marche seul.
+import type { Option } from '../../data/studio';
+interface Props {
+  options?: Option[];
+  k?: string;
+  id?: string;
+  value?: string;
+  local?: boolean;
+  class?: string;
+}
+const { options = [], k, id, value, local = false, class: className } = Astro.props;
+---
+
+<div class:list={['seg', className]} data-k={k} id={id} data-local={local ? '' : undefined}>
+  {options.map((o) => <button type="button" data-v={o.v} class:list={{ on: o.v === value }} aria-pressed={String(o.v === value)}>{o.label}</button>)}
+  <slot />
+</div>

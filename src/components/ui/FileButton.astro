@@ -1,0 +1,7 @@
+---
+// Bouton qui ouvre le sélecteur de fichiers (l'input est caché dans le bouton).
+interface Props { id: string; accept: string; multiple?: boolean }
+const { id, accept, multiple = false } = Astro.props;
+---
+
+<label class="btn file"><slot /><input type="file" accept={accept} id={id} multiple={multiple} hidden /></label>

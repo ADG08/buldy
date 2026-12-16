@@ -1,0 +1,10 @@
+---
+// Section d'un panneau, avec son titre en petites majuscules.
+interface Props { title?: string; show?: string }
+const { title, show } = Astro.props;
+---
+
+<section data-show={show}>
+  {title && <h3>{title}</h3>}
+  <slot />
+</section>

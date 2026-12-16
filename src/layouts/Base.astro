@@ -1,0 +1,40 @@
+---
+// Mise en page commune : styles globaux, filtres de verre, fond, et script du verre liquide.
+import '../styles/global.css';
+import GlassFilters from '../components/GlassFilters.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Réfraction SVG derrière le verre. À couper sur les pages qui défilent. */
+  refract?: boolean;
+  /** Classe ajoutée au <body>, pour les styles propres à une page. */
+  bodyClass?: string;
+}
+const {
+  title,
+  description = 'Buldy, studio de petits personnages en verre aux yeux animés.',
+  refract = true,
+  bodyClass,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr" data-refract={refract ? 'on' : 'off'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class={bodyClass}>
+    <GlassFilters />
+    <div class="sky" aria-hidden="true">{Array.from({ length: 4 }, () => <i />)}</div>
+    <slot />
+    <script>
+      import '../scripts/glass';
+    </script>
+  </body>
+</html>

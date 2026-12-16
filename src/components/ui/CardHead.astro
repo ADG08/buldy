@@ -1,0 +1,18 @@
+---
+// En-tête d'une carte : orbe, titre (et sous-titre), puis le bouton pour replier.
+import IconButton from './IconButton.astro';
+interface Props {
+  title: string;
+  small?: string;
+  toggle?: 'left' | 'right';
+  orb?: boolean;
+}
+const { title, small, toggle, orb = true } = Astro.props;
+---
+
+<header class="card-head">
+  {toggle === 'right' && <IconButton title="Replier" toggle="right" icon="right" />}
+  {orb && toggle !== 'right' && <span class="orb"></span>}
+  <h2>{title} {small && <small>{small}</small>}</h2>
+  {toggle === 'left' && <IconButton title="Replier" toggle="left" icon="left" />}
+</header>

@@ -1,0 +1,23 @@
+---
+// Ligne « libellé + slider ». Le studio ajoute lui-même le champ numérique ;
+// ailleurs, `number` l'affiche et le garde synchronisé.
+interface Props {
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  k?: string;
+  value?: number;
+  show?: string;
+  number?: boolean;
+}
+const { label, min, max, step, k, value, show, number = false } = Astro.props;
+// id unique : le libellé est relié au slider (clic sur le libellé, lecteurs d'écran)
+const id = `sl-${k ?? 'x'}-${Math.random().toString(36).slice(2, 7)}`;
+---
+
+<div class="row" data-show={show} data-local={number ? '' : undefined}>
+  <label for={id}>{label}</label>
+  <input type="range" id={id} min={min} max={max} step={step} data-k={k} value={value} />
+  {number && <input type="number" class="num" aria-label={label} min={min} step={step} value={value} />}
+</div>

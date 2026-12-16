@@ -1,0 +1,7 @@
+---
+// Vignette d'agent. Même HTML que le studio (components/markup.ts).
+import { libItem } from '../markup';
+interface Props { name: string; thumb?: string; on?: boolean; dirty?: boolean }
+---
+
+<Fragment set:html={libItem(Astro.props)} />
