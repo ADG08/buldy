@@ -1,0 +1,8 @@
+---
+// Zone d'exemple de la doc : une carte à plat de l'app (<Card flat>), en ligne ou en colonne.
+import Card from '../ui/Card.astro';
+interface Props { col?: boolean; class?: string; style?: string }
+const { col = false, class: className, style } = Astro.props;
+---
+
+<Card flat class:list={['demo', { col }, className]} style={style}><slot /></Card>

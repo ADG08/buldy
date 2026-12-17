@@ -1,0 +1,17 @@
+---
+// Grille d'états d'un composant : la même pièce dans chaque état, côte à côte.
+// Chaque cellule est passée en slot nommé (repos, survol, appui, actif, focus, desactive, chargement, invalide).
+// Les états « survol / appui / focus » sont forcés par les classes .is-hover / .is-active / .is-focus de global.css.
+import Card from '../ui/Card.astro';
+interface Props { states: string[] }
+const LABELS: Record<string, string> = {
+  repos: 'Repos', survol: 'Survol', appui: 'Appui', actif: 'Actif', focus: 'Focus clavier',
+  desactive: 'Désactivé', chargement: 'Chargement', invalide: 'Invalide', glisse: 'Glissé',
+};
+const { states } = Astro.props;
+---
+
+<Card flat class="states" style={`--n:${states.length}`}>
+  {states.map((st) => <span class="states-label">{LABELS[st] ?? st}</span>)}
+  {states.map((st) => <div class="states-cell"><slot name={st} /></div>)}
+</Card>

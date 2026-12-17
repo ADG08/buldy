@@ -1,0 +1,11 @@
+---
+// Tableau simple, dans une carte à plat de l'app : en-têtes + lignes (les cellules peuvent contenir du HTML).
+import Card from '../ui/Card.astro';
+interface Props { head: string[]; rows: string[][] }
+const { head, rows } = Astro.props;
+---
+
+<Card flat class="table-card"><table>
+  <thead><tr>{head.map((h) => <th>{h}</th>)}</tr></thead>
+  <tbody>{rows.map((r) => <tr>{r.map((c) => <td set:html={c} />)}</tr>)}</tbody>
+</table></Card>

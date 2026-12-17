@@ -1,0 +1,456 @@
+---
+// Documentation du design system. Tous les exemples sont les vrais composants du studio.
+import Base from '../layouts/Base.astro';
+import '../styles/docs.css';
+import Card from '../components/ui/Card.astro';
+import PanelSection from '../components/ui/PanelSection.astro';
+import Demo from '../components/docs/Demo.astro';
+import CardHead from '../components/ui/CardHead.astro';
+import Button from '../components/ui/Button.astro';
+import IconButton from '../components/ui/IconButton.astro';
+import Seg from '../components/ui/Seg.astro';
+import Slider from '../components/ui/Slider.astro';
+import ColorField from '../components/ui/ColorField.astro';
+import Check from '../components/ui/Check.astro';
+import Chip from '../components/ui/Chip.astro';
+import GroupHead from '../components/ui/GroupHead.astro';
+import LibItem from '../components/ui/LibItem.astro';
+import StateGrid from '../components/docs/StateGrid.astro';
+import DocSection from '../components/docs/DocSection.astro';
+import TokenTile from '../components/docs/TokenTile.astro';
+import Usage from '../components/docs/Usage.astro';
+import DocTable from '../components/docs/DocTable.astro';
+import { SEG, ETATS, EXPRESSIONS } from '../data/studio';
+import { ENCRE, PAPIER, TEINTES, ROLES, TYPO, RAYONS, ESPACEMENTS, MISE_EN_PAGE, ELEVATIONS, EFFETS, DUREES, SOMMAIRE } from '../data/tokens';
+
+const code = (t: string) => `<code>${t}</code>`;
+// vignettes d'exemple (SVG) pour les démos d'agents
+const svg = (body: string) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${body}</svg>`);
+const THUMB_ORANGE = svg('<defs><linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0042eb"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><circle cx="50" cy="52" r="22" fill="#e69914"/>');
+const THUMB_CIEL = svg('<rect width="100" height="100" fill="#0a95ff"/><circle cx="50" cy="48" r="24" fill="#5fb6ff"/>');
+---
+
+<Base title="Buldy · design system" refract={false} bodyClass="docs-page">
+  <div class="ds">
+    <Card as="aside" class="ds-nav">
+      <CardHead title="Buldy" small="design system" />
+      <nav id="nav" class="scroll">
+        {SOMMAIRE.map((g) => (
+          <PanelSection title={g.groupe || undefined}>
+            <div class="nav-list">{g.liens.map(([id, label]) => <Button variant="ghost" small href={`#${id}`}>{label}</Button>)}</div>
+          </PanelSection>
+        ))}
+      </nav>
+      <Button href="/" class="back">← Retour au studio</Button>
+    </Card>
+
+    <Card as="main" class="ds-main">
+      <div class="scroll ds-scroll" id="main"><div class="doc">
+        <section class="page hero" id="intro">
+          <div>
+            <h1>Buldy design system</h1>
+            <p>Les règles, couleurs et composants du studio : verre épais, ombres douces, violet et menthe. Chaque exemple de cette page est le vrai composant Astro du studio (<code>src/components/ui</code>) : ce que tu vois ici, c'est le vrai rendu.</p>
+            <div class="btns"><Button variant="primary" href="/">Ouvrir le studio</Button><Button href="#couleurs">Voir les fondations</Button></div>
+          </div>
+          <span class="orb hero-orb" aria-hidden="true"></span>
+        </section>
+
+        <DocSection id="principes" title="Principes" lead="Des plaques de verre épais posées sur un fond chaud, avec des touches de violet, de menthe et d'irisé. Le personnage est la star ; l'interface s'efface derrière lui.">
+          <div class="grid">
+            <TokenTile name="Du verre épais" use="Grandes plaques transparentes au bord lumineux, qui laissent voir le fond déformé." />
+            <TokenTile name="Des objets posés" use="Les contrôles sont des capsules de verre : transparentes, avec un bord qui accroche la lumière et une ombre douce." />
+            <TokenTile name="Ça bouge comme un liquide" use="Ressorts doux, petits rebonds, rien de sec. Le mouvement suit la matière." />
+            <TokenTile name="Une seule action forte" use="Un seul bouton en verre irisé par zone. Le reste : du verre clair." />
+          </div>
+        </DocSection>
+
+        <DocSection id="couleurs" title="Couleurs" lead="Deux niveaux de variables dans :root (src/styles/global.css) : les primitives (les valeurs brutes) et les rôles (ce que les composants utilisent). Un composant prend toujours un rôle ou une primitive, jamais une valeur en dur.">
+          <h3>Encre</h3>
+          <p class="intro">Contraste mesuré sur le fond papier. Il faut au moins 4,5 pour du texte.</p>
+          <div class="grid">{ENCRE.map((t) => <TokenTile {...t} />)}</div>
+          <h3>Rôles</h3>
+          <div class="grid">{ROLES.map((t) => <TokenTile {...t} />)}</div>
+          <h3>Papier & fond</h3>
+          <div class="grid">{PAPIER.map((t) => <TokenTile {...t} />)}</div>
+          <h3>Teintes</h3>
+          <div class="grid">{TEINTES.map((t) => <TokenTile {...t} />)}</div>
+          <h3>Transparences et ombres</h3>
+          <p>Les reflets, liserés et ombres passent par des canaux RVB, avec seulement l'opacité qui change : <code>rgb(var(--light) / .5)</code> pour la lumière, <code>rgb(var(--shade) / .3)</code> pour les ombres. <code>--shade</code> est la seule teinte d'ombre de toute l'interface : si le fond change de ton, toutes les ombres suivent.</p>
+          <Usage
+            faire={['Texte en --ink, --ink-2, --ink-3 ou --accent-text.', 'Violet en texte : --accent-text. Violet en surface : --accent.', 'Sur le verre menthe, texte en encre (--on-mint).']}
+            eviter={['--ink-4, une teinte ou un gel pastel pour du petit texte.', 'Une couleur écrite en dur dans un composant.', 'Une ombre noire ou grise : toujours --shade.']}
+          />
+        </DocSection>
+
+        <DocSection id="typo" title="Typographie" lead="SF Pro, la police d'Apple (la police du système ailleurs) : rien à télécharger. Six tailles, trois graisses. L'espacement des lettres et l'interligne suivent la taille.">
+          {TYPO.map((t) => (
+            <div class="type-row">
+              <span class="meta"><b>{t.name}</b><code>{t.token}</code><span>{t.spec}</span></span>
+              <span><span style={t.style}>{t.sample}</span><span class="type-use">{t.use}</span></span>
+            </div>
+          ))}
+          <h3>Graisses</h3>
+          <DocTable
+            head={['Token', 'Valeur', 'Pour quoi']}
+            rows={[
+              ['<code>--w-regular</code>', '400', 'Le texte'],
+              ['<code>--w-medium</code>', '500', 'Boutons, champs, menus'],
+              ['<code>--w-strong</code>', '600', 'Titres, choix actif, bouton principal'],
+            ]}
+          />
+          <h3>Chiffres</h3>
+          <p>Les valeurs qui changent (sliders, durées, compteurs) utilisent des chiffres de largeur fixe, pour ne pas faire bouger la mise en page : <input class="num" value="0,94" readonly /></p>
+          <Usage
+            faire={['Une taille de l\'échelle, via son token.', 'Les majuscules uniquement en --text-label.', '--text-display une seule fois par page.']}
+            eviter={['Une taille en px dans un composant.', 'Du 700 ou du 300 : trois graisses suffisent.', 'Du texte sous 11 px.']}
+          />
+        </DocSection>
+
+        <DocSection id="verre" title="Verre liquide" lead="La matière de toute l'interface. Quatre couches : le flou du fond, la réfraction (le fond ondule à travers le verre), un liseré lumineux sur les bords, et un reflet qui suit la souris.">
+          <div class="stage-bg">
+            <Card class="glass-sample">Carte <code>&lt;Card&gt;</code></Card>
+            <Button>Capsule <code>&lt;Button&gt;</code></Button>
+            <Button variant="primary">Gel primary</Button>
+          </div>
+          <DocTable
+            head={['Couche', 'Valeur', 'Rôle']}
+            rows={[
+              ['Flou', `${code('--blur-card')} 14px · ${code('--blur-ctl')} 8px`, 'Assez peu : on doit deviner le fond. --blur-card pour les cartes ; --blur-ctl seulement pour ce qui flotte directement sur le fond (boutons de bord). Un contrôle posé sur une carte ne floute jamais.'],
+              ['Réfraction', `filtre SVG ${code('#liquid')} (${code('&lt;GlassFilters&gt;')})`, 'Le fond ondule. Seulement dans Chromium (Dia, Chrome, Arc). Coupée sur les pages qui défilent : <code>&lt;Base refract={false}&gt;</code>.'],
+              ['Liseré', code('--rim'), 'Bord de 2 px : brillant en haut à gauche et en bas à droite.'],
+              ['Épaisseur', code('--glass-inset'), 'Lumière intérieure sur les bords : la plaque a quelques millimètres.'],
+              ['Reflet', `${code('--mx')} / ${code('--my')}`, 'Tache de lumière qui suit la souris (src/scripts/glass.ts).'],
+            ]}
+          />
+          <h3>Verre des contrôles</h3>
+          <p class="intro">Boutons, menus, champs, cases et pastilles sont la même matière, en petit. Le bord lumineux est posé sur l'arête elle-même (<code>border-box</code>) : jamais de trait à l'intérieur.</p>
+          <DocTable
+            head={['Couche', 'Token', 'Rôle']}
+            rows={[
+              ['Corps', code('--glass-fill'), "Transparent : on voit la carte en dessous. Pas de flou propre : la carte floute déjà le fond (jamais de verre sur du verre, et le défilement reste fluide)."],
+              ['Bord', code('--glass-rim'), "Arête de 1 px qui accroche la lumière, plus forte en haut à gauche et en bas à droite."],
+              ['Bord irisé', code('--glass-rim-iris'), 'Même arête, teintée rose et cyan, pour le verre coloré.'],
+              ['Épaisseur', code('--glass-depth'), "Lumière floue à l'intérieur, en haut et en bas : la capsule a du volume."],
+              ['Verre teinté', `${code('--gel')} · ${code('--gel-mint')}`, 'Cœur coloré, lumière irisée qui coule vers les bords (cyan en bas, rose en haut à gauche).'],
+            ]}
+          />
+          <Usage
+            faire={['Poser le verre sur un fond coloré ou en mouvement.', 'Garder le texte en encre foncée, bien lisible.']}
+            eviter={['Empiler du verre sur du verre.', 'Mettre du verre dans une zone qui défile (ça saccade).', 'Mettre du verre sur un fond uni : il devient gris et plat.', 'Des ombres noires ou dures.']}
+          />
+          <h3>Élévation</h3>
+          <p class="intro">Trois hauteurs, toujours dans la teinte chaude <code>--shade</code>, jamais noires : longues et décalées vers le bas, comme au soleil.</p>
+          <Demo class="elev-row">
+            {ELEVATIONS.map((e) => <div><div style={`box-shadow:var(${e.token})`}></div><b>{e.name}</b> <code>{e.token}</code><br /><span class="hint">{e.use}</span></div>)}
+          </Demo>
+          <h3>Effets de lumière</h3>
+          <Demo class="fx-row">
+            {EFFETS.map((e) => <div><div class={e.cls} style={`box-shadow:var(${e.token})${e.token === '--light-gel' ? ', var(--glow-violet)' : ''}`}></div><b>{e.name}</b> <code>{e.token}</code><br /><span class="hint">{e.use}</span></div>)}
+          </Demo>
+          <p>Le focus clavier n'apparaît qu'en naviguant avec <b>Tab</b>, jamais au clic. Essaie : <Button small>Un bouton</Button></p>
+        </DocSection>
+
+        <DocSection id="formes" title="Rayons & espacements" lead="Tout est arrondi, comme une goutte : plus l'objet est grand, plus son arrondi l'est. Tous les écarts suivent une échelle de 4 px.">
+          <h3>Arrondis</h3>
+          <Demo class="wide">
+            {RAYONS.map((r) => <div><div class="radius-box" style={`border-radius:var(${r.token})`}></div><code>{r.token}</code> {r.value}</div>)}
+          </Demo>
+          <p set:html={RAYONS.map((r) => `${code(r.token)} ${r.use}`).join(' · ')} />
+          <h3>Coins emboîtés</h3>
+          <Demo class="wider">
+            <div class="nest"><div></div></div>
+            <p class="aside">Un objet posé dans un autre prend l'arrondi du parent moins l'écart qui les sépare : les coins restent parallèles. Écris-le avec <code>calc()</code>, jamais en recopiant le chiffre. Exemple : la pastille d'un sélecteur, <code>calc(var(--r-md) - var(--seg-pad))</code> ; l'image de l'aperçu, <code>var(--inner)</code> dans un cadre de <code>var(--inner) + var(--frame)</code>.</p>
+          </Demo>
+          <h3>Espacements</h3>
+          <p class="intro">Tous les écarts sont des multiples de 4. Seuls les traits de 1 à 3 px et les positions d'illustration restent en px.</p>
+          <Demo col class="tight">
+            {ESPACEMENTS.map((s) => <div class="spacing-row"><code>{s.token}</code><i style={`width:${s.px}px`}></i><span class="hint">{s.px}</span></div>)}
+          </Demo>
+          <p><code>--s-1</code> entre une pastille et son rail · <code>--s-2</code> entre deux boutons, deux lignes de slider · <code>--s-3</code> entre un titre et son contenu · <code>--s-4</code> entre deux sections d'un panneau · <code>--s-16</code> entre deux sections de cette page.</p>
+          <h3>Mise en page</h3>
+          <DocTable head={['Token', 'Valeur', 'Pour quoi']} rows={MISE_EN_PAGE.map((m) => [code(m.token), m.value, m.use])} />
+          <Usage
+            faire={['Un token --s-*, --gap-app ou --pad-card.', 'Les coins emboîtés en calc().', 'La même marge intérieure pour toutes les cartes.']}
+            eviter={['5, 7, 9, 14, 18 px… : arrondis au pas le plus proche.', 'Un arrondi recopié à la main.', 'Une marge différente pour une seule carte.']}
+          />
+        </DocSection>
+
+        <DocSection id="mouvement" title="Mouvement" lead="Deux courbes et trois durées. Clique sur les rails pour les voir.">
+          <h3>Courbes</h3>
+          <Demo col>
+            <div class="motion"><div class="track" data-anim><span class="ease"></span></div><div><b>Ressort</b> <code>--spring</code><br /><span class="hint">Pastilles, poignées, tout ce qui « arrive » quelque part. Petit dépassement puis retour.</span></div></div>
+            <div class="motion"><div class="track ease-out" data-anim><span class="ease"></span></div><div><b>Glissé</b> <code>--ease-out</code><br /><span class="hint">Panneaux qui se replient, mises en page. Sans rebond.</span></div></div>
+          </Demo>
+          <h3>Durées</h3>
+          <Demo col>
+            {DUREES.map((d) => <div class="motion"><div class="track ease-out" data-anim style={`--dur:var(${d.token})`}><span class="ease"></span></div><div><b>{d.value}</b> <code>{d.token}</code><br /><span class="hint">{d.use}</span></div></div>)}
+          </Demo>
+          <p>La pastille s'écrase un peu en arrivant (animation <code>goo</code>, durée <code>--dur-slow</code>).</p>
+          <h3>Réduire les animations</h3>
+          <p>Si la personne a activé « Réduire les animations » sur son appareil, les trois durées passent à 0,01 s et le fond s'arrête. Le personnage continue de bouger : c'est le contenu, et l'aperçu doit montrer le vrai GIF.</p>
+        </DocSection>
+
+        <DocSection id="boutons" title="Boutons" lead="Des capsules de verre clair, avec un bord lumineux et de l'épaisseur. Un seul bouton en verre irisé par zone, pour l'action la plus importante.">
+          <h3>Variantes</h3>
+          <Demo>
+            <Button variant="primary">Enregistrer</Button>
+            <Button>Exporter l'agent</Button>
+            <Button variant="mint">Micro</Button>
+            <Button variant="ghost">Vider</Button>
+            <Button variant="danger">Supprimer</Button>
+            <IconButton title="Replier" icon="left" />
+          </Demo>
+          <h3>États</h3>
+          <StateGrid states={['repos', 'survol', 'appui', 'focus', 'desactive', 'chargement']}>
+            <Button slot="repos">Exporter</Button>
+            <Button slot="survol" class="is-hover">Exporter</Button>
+            <Button slot="appui" class="is-hover is-active">Exporter</Button>
+            <Button slot="focus" class="is-focus">Exporter</Button>
+            <Button slot="desactive" disabled>Exporter</Button>
+            <Button slot="chargement" disabled aria-busy="true">GIF 40%</Button>
+          </StateGrid>
+          <StateGrid states={['repos', 'survol', 'appui', 'focus', 'desactive', 'chargement']}>
+            <Button slot="repos" variant="primary">Enregistrer</Button>
+            <Button slot="survol" variant="primary" class="is-hover">Enregistrer</Button>
+            <Button slot="appui" variant="primary" class="is-hover is-active">Enregistrer</Button>
+            <Button slot="focus" variant="primary" class="is-focus">Enregistrer</Button>
+            <Button slot="desactive" variant="primary" disabled>Enregistrer</Button>
+            <Button slot="chargement" variant="primary" disabled aria-busy="true">Envoi…</Button>
+          </StateGrid>
+          <p>Chargement : <code>disabled</code> + <code>aria-busy="true"</code>. Un petit cercle tourne devant le texte, et le texte dit où on en est (« GIF 40% »).</p>
+          <h3>Tailles</h3>
+          <Demo>
+            <Button>Normal · 36</Button><Button small>Petit · 28</Button><IconButton title="Rond" icon="down" />
+          </Demo>
+          <p>Deux hauteurs seulement : <code>--ctl-md</code> (36 px) partout, <code>--ctl-sm</code> (28 px) pour les listes serrées (éléments, groupes, champs numériques). Les boutons ronds font aussi 36 px.</p>
+          <h3>Barre d'outils</h3>
+          <Demo><div class="topbar full"><div class="tool-group"><Button>🎲 Aléatoire</Button><Button>🎤 Micro</Button></div><span class="grow"></span><Button variant="primary">Exporter</Button></div></Demo>
+          <p>Dans une barre d'outils, tous les contrôles ont la même hauteur, y compris les menus, qui prennent aussi la forme capsule. On regroupe les actions qui vont ensemble (<code>.tool-group</code>) : créer à gauche, exporter à droite. Une seule action par intention : un bouton « Exporter » ouvre une fenêtre avec tous les réglages, plutôt qu'un bouton par format.</p>
+          <DocTable
+            head={['Variante', 'Composant', "Quand l'utiliser"]}
+            rows={[
+              ['Verre irisé', code('&lt;Button variant="primary"&gt;'), "L'action principale de la zone (Enregistrer). Une seule par zone."],
+              ['Verre menthe', code('&lt;Button variant="mint"&gt;'), 'Un mode actif (micro).'],
+              ['Capsule', code('&lt;Button&gt;'), 'Actions courantes (exports, ajout).'],
+              ['Petite', code('&lt;Button small&gt;'), "Listes serrées (éléments, groupes)."],
+              ['Fantôme', code('&lt;Button variant="ghost"&gt;'), 'Action secondaire, seule dans sa zone (Vider, ← →). Jamais au milieu de boutons en relief.'],
+              ['Danger', code('&lt;Button variant="danger"&gt;'), 'Supprimer. Texte rose, sans relief, toujours à droite des autres actions.'],
+              ['Lien', code('&lt;Button href="/"&gt;'), "Même rendu, mais c'est un lien."],
+              ['Fichier', code('&lt;FileButton&gt;'), 'Ouvre le sélecteur de fichiers.'],
+              ['Icône', code('&lt;IconButton&gt;'), 'Replier ou rouvrir un panneau (prop <code>edge</code> sur le bord), ou lien secondaire avec <code>href</code>. Toujours un <code>title</code>, qui devient son nom pour les lecteurs d\'écran.'],
+            ]}
+          />
+        </DocSection>
+
+        <DocSection id="selecteurs" title="Sélecteurs" lead="Un rail creusé, avec une pastille blanche en relief, soulignée de violet, qui glisse vers le choix actif. Pour 2 à 6 choix exclusifs sur une ligne ; au-delà, en grille de 5 colonnes.">
+          <Demo col>
+            <Seg class="pill-demo" options={SEG.shape} value="blob" local />
+            <Seg class="pill-demo" options={[...ETATS]} value="ecoute" local />
+          </Demo>
+          <h3>Plus de 6 choix</h3>
+          <Demo col>
+            <div class="bars">
+              <span class="bar-label">État</span><Seg options={[...ETATS]} value="repos" local />
+              <span class="bar-label">Expression</span><Seg class="grid5" options={EXPRESSIONS.map((e) => ({ v: e, label: e }))} value="Neutre" local />
+            </div>
+          </Demo>
+          <Usage
+            faire={['Au-delà de 6 choix, passer en grille : <Seg class="grid5">.', "Dans une même zone, donner la même largeur à tous les rails (grille .bars) et aligner leurs libellés dans une colonne.", 'Mettre les boutons à part, hors de la ligne d\'un rail.']}
+            eviter={['Plus de 6 choix serrés sur une seule ligne.', "Un bouton collé au bout d'un rail : il le raccourcit et décale son bord.", 'Des rails de largeurs différentes empilés.']}
+          />
+          <p><code>&lt;Seg options value local&gt;</code>. Dans le studio, <code>k="shape"</code> le relie à l'état du personnage. La pastille est placée par <code>src/scripts/glass.ts</code>. Chaque choix porte <code>aria-pressed</code> : les lecteurs d'écran annoncent lequel est actif. Au clavier : Tab pour aller d'un choix à l'autre, Entrée pour choisir.</p>
+          <h3>Préréglages</h3>
+          <Demo><Chip color="#e69914" label="Orange" /><Chip color="#1f5cff" label="Buldy" /><Chip color="#ff8fcf" label="Bonbon" /></Demo>
+        </DocSection>
+
+        <DocSection id="champs" title="Champs" lead="Un slider va toujours avec son champ numérique : on règle à l'œil, puis on tape la valeur exacte.">
+          <Demo col class="narrow">
+            <Slider label="Taille" min={0} max={1} step={0.01} value={0.6} number />
+            <ColorField label="Couleur" value="#6c5ce7" />
+            <div class="row"><label for="ds-etat">État</label><select id="ds-etat">{ETATS.map((e) => <option>{e.label}</option>)}</select></div>
+            <div class="checks"><Check label="Reflet" checked /><Check label="Lueur" /></div>
+          </Demo>
+          <h3>États</h3>
+          <StateGrid states={['repos', 'survol', 'focus', 'invalide', 'desactive']}>
+            <input slot="repos" class="num" type="number" value="0.94" aria-label="Exemple" />
+            <input slot="survol" class="num is-hover" type="number" value="0.94" aria-label="Exemple" />
+            <input slot="focus" class="num is-focus" type="number" value="0.94" aria-label="Exemple" />
+            <input slot="invalide" class="num" type="number" min="10" value="4" aria-label="Exemple" />
+            <input slot="desactive" class="num" type="number" value="0.94" disabled aria-label="Exemple" />
+          </StateGrid>
+          <StateGrid states={['repos', 'survol', 'focus', 'actif', 'desactive']}>
+            <input slot="repos" type="checkbox" aria-label="Exemple" />
+            <input slot="survol" type="checkbox" class="is-hover" aria-label="Exemple" />
+            <input slot="focus" type="checkbox" class="is-focus" aria-label="Exemple" />
+            <input slot="actif" type="checkbox" checked aria-label="Exemple" />
+            <input slot="desactive" type="checkbox" disabled aria-label="Exemple" />
+          </StateGrid>
+          <StateGrid states={['repos', 'survol', 'focus', 'desactive']}>
+            <select slot="repos" aria-label="Exemple"><option>400</option></select>
+            <select slot="survol" class="is-hover" aria-label="Exemple"><option>400</option></select>
+            <select slot="focus" class="is-focus" aria-label="Exemple"><option>400</option></select>
+            <select slot="desactive" disabled aria-label="Exemple"><option>400</option></select>
+          </StateGrid>
+          <p><code>&lt;Slider&gt;</code>, <code>&lt;ColorField&gt;</code>, <code>&lt;Check&gt;</code>. Libellés de 70 px à gauche, en encre 2, reliés à leur champ : cliquer sur le libellé l'active. Un champ numérique sous son minimum passe en rose. La poignée du slider est une goutte de verre qui grossit quand on l'attrape.</p>
+          <h3>Champ texte</h3>
+          <Demo col class="narrow"><label class="field"><span>Nom du fichier</span><input class="text-input" value="buldy" aria-label="Exemple" /></label><input type="search" class="text-input" placeholder="Rechercher" aria-label="Exemple" /></Demo>
+          <p><code>.text-input</code> : une capsule de verre clair, de la hauteur <code>--ctl-md</code>. Dans une fenêtre, on la pose dans un <code>.field</code>, avec son libellé en majuscules au-dessus.</p>
+          <h3>Sélecteur de couleur</h3>
+          <p class="intro">Clique la pastille ci-dessus : un panneau de verre dépoli s'ouvre sous elle, à la place de la fenêtre du navigateur. Zone saturation / luminosité (flèches du clavier, Maj pour aller plus vite), teinte, code hexadécimal, pipette (Chrome, Dia, Arc), les teintes du design system et les 9 dernières couleurs choisies. Échap le ferme. C'est automatique pour tout <code>input type="color"</code> (<code>src/scripts/colorpicker.ts</code>) : l'input garde la valeur et reçoit les événements <code>input</code> et <code>change</code>.</p>
+        </DocSection>
+
+        <DocSection id="cartes" title="Cartes & panneaux" lead="La mise en page du studio : Propriétés à gauche, aperçu au centre (avec les barres État et Expression), Agents / Groupes à droite. Chaque panneau se replie ; un bouton rond apparaît alors sur le bord pour le rouvrir.">
+          <Demo class="bare">
+            <div class="layout-demo">
+              <Card flat><CardHead title="Propriétés" /></Card>
+              <Card flat><CardHead title="Aperçu" orb={false} /></Card>
+              <Card flat><CardHead title="Agents" small="/ Groupes" orb={false} /></Card>
+            </div>
+          </Demo>
+          <h3>Carte irisée</h3>
+          <Demo>
+            <Card iris flat class="iris-card"><CardHead title="Nouvel agent" orb={false} /><p>Enregistre ta tête pour l'animer plus tard.</p><Button>+ Enregistrer</Button></Card>
+          </Demo>
+          <p>Pour un seul élément mis en avant par écran (une invitation, une nouveauté) : <code>&lt;Card iris&gt;</code>. Jamais pour un panneau de travail.</p>
+          <h3>Tablette et mobile</h3>
+          <DocTable
+            head={['Écran', 'Mise en page']}
+            rows={[
+              ['1100 px et plus', "Trois colonnes. Chaque panneau se replie, et l'état est gardé."],
+              ['700 à 1099 px (tablette)', "L'aperçu prend toute la place. Propriétés et Agents sont des tiroirs qui glissent depuis les bords, ouverts par les boutons de bord. Un seul à la fois ; un voile, Échap ou le bouton du tiroir le ferme."],
+              ['Moins de 700 px (mobile)', "L'aperçu en haut, la barre du haut en icônes. Les panneaux sont des feuilles qui montent du bas, ouvertes par les onglets Réglages et Agents ; le haut de l'aperçu reste visible. Verre allégé : un seul flou, sans réfraction."],
+              ['Écran tactile', "Cibles d'au moins 44 px (<code>--ctl-md</code>) et 36 px (<code>--ctl-sm</code>), poignées de 28 px, champs en 16 px pour qu'iOS ne zoome pas. Les yeux suivent le doigt pendant qu'il touche, puis reprennent leur balade. L'export ouvre la feuille de partage du système quand elle existe."],
+            ]}
+          />
+          <p><code>&lt;Card as="aside"&gt;</code> + <code>&lt;CardHead title toggle&gt;</code> (titre + bouton pour replier). Contenu qui défile : <code>.scroll</code>, découpé en <code>&lt;PanelSection title&gt;</code>. Marge intérieure : <code>--pad-card</code>. Une seule plaque de verre par zone : on n'empile jamais du verre sur du verre.</p>
+        </DocSection>
+
+        <DocSection id="agents" title="Agents & groupes" lead="Un agent = un personnage enregistré, avec sa vignette. Les agents sont rangés dans des groupes qu'on replie. En haut du panneau : la recherche, puis l'agent ouvert et son état (à jour ou modifié).">
+          <Demo class="top">
+            <div class="lib-demo">
+              <div class="lib-current"><div class="lib-status"><div class="lib-status-row"><span class="lbl">Ouvert</span><span class="state dirty">● modifié</span></div><b>Orange</b></div><div class="btns"><Button>Enregistrer sous…</Button><Button variant="primary">Mettre à jour</Button></div></div>
+              <section class="group">
+                <GroupHead name="Général" count={2} />
+                <div class="lib-grid">
+                  <LibItem name="Orange" thumb={THUMB_ORANGE} on dirty />
+                  <LibItem name="Ciel" thumb={THUMB_CIEL} />
+                </div>
+              </section>
+              <section class="group folded"><GroupHead name="Clients" count={4} open={false} /></section>
+            </div>
+          </Demo>
+          <h3>États</h3>
+          <StateGrid states={['repos', 'survol', 'focus', 'actif', 'glisse']}>
+            <div slot="repos"><LibItem name="Ciel" thumb={THUMB_CIEL} /></div>
+            <div slot="survol" class="force-hover"><LibItem name="Ciel" thumb={THUMB_CIEL} /></div>
+            <div slot="focus" class="force-focus"><LibItem name="Ciel" thumb={THUMB_CIEL} /></div>
+            <div slot="actif"><LibItem name="Ciel" thumb={THUMB_CIEL} on /></div>
+            <div slot="glisse" class="force-drag"><LibItem name="Ciel" thumb={THUMB_CIEL} /></div>
+          </StateGrid>
+          <DocTable
+            head={['Action', 'Comment']}
+            rows={[
+              ['Ouvrir', 'Clic ou Entrée sur la vignette.'],
+              ['Renommer, dupliquer, exporter, supprimer', 'Le « ⋯ » de la vignette (ou F2 pour renommer, Suppr pour supprimer).'],
+              ['Ranger dans un groupe', 'Glisser la vignette sur un groupe, même replié, ou « ⋯ » › Déplacer vers.'],
+              ['Enregistrer', "Sans agent ouvert : « Enregistrer » (verre irisé), avec le nom et le groupe. Agent ouvert et modifié : « Mettre à jour » devient l'action principale, « Enregistrer sous… » en fait une copie."],
+              ['Groupes', "Clic sur l'en-tête pour replier. Son « ⋯ » : renommer, exporter le groupe, supprimer (ses agents vont dans un autre groupe)."],
+            ]}
+          />
+          <p><code>&lt;LibItem dirty&gt;</code> et <code>&lt;GroupHead open&gt;</code>, même HTML que le studio. Le point violet devant le nom veut dire « modifié, pas encore mis à jour ». Le « ⋯ » apparaît au survol et au focus, et reste visible sur écran tactile.</p>
+        </DocSection>
+
+        <DocSection id="menus" title="Menus & fenêtres" lead="Ce qui flotte au-dessus de l'interface : un verre bien plus dépoli que les cartes, pour rester lisible par-dessus les autres contrôles. Jamais les fenêtres du navigateur (prompt, confirm, alert).">
+          <Demo class="top">
+            <div class="pop card menu demo-static" role="menu" aria-label="Exemple">
+              <button type="button" role="menuitem"><span class="tick"></span>Renommer</button>
+              <button type="button" role="menuitem"><span class="tick"></span>Dupliquer</button>
+              <hr />
+              <div class="menu-head">Déplacer vers</div>
+              <button type="button" role="menuitem"><span class="tick">✓</span>Général</button>
+              <button type="button" role="menuitem"><span class="tick"></span>Clients</button>
+              <hr />
+              <button type="button" role="menuitem" class="danger"><span class="tick"></span>Supprimer</button>
+            </div>
+            <div class="pop card dlg demo-static">
+              <form>
+                <h2>Enregistrer comme nouvel agent</h2>
+                <label class="field"><span>Nom</span><input class="text-input" value="Agent 3" aria-label="Exemple" /></label>
+                <div class="dlg-actions"><Button variant="ghost">Annuler</Button><Button variant="primary">Enregistrer</Button></div>
+              </form>
+            </div>
+            <div class="pop card toast demo-static">« Orange » mis à jour</div>
+          </Demo>
+          <DocTable
+            head={['Composant', 'Fonction (src/scripts/ui.ts)', 'Règles']}
+            rows={[
+              ['Menu', code('openMenu(bouton, éléments)'), "S'ouvre sous le « ⋯ », aligné à droite. Flèches, Entrée, Échap. Titres de groupe en majuscules, action dangereuse en rose et en dernier."],
+              ['Saisie', code('askText({ title, label, value })'), "Pour nommer. Le texte est sélectionné à l'ouverture : on tape directement."],
+              ['Confirmation', code('askConfirm({ title, text })'), "Seulement avant ce qui ne s'annule pas. Le focus est sur « Annuler » : un Entrée par erreur ne supprime rien."],
+              ['Message', code('toast(texte)'), "Confirme une action en 2 à 3 secondes, en bas au centre, annoncé aux lecteurs d'écran. En rose pour une erreur, qui reste 6 secondes."],
+            ]}
+          />
+          <h3>Fenêtre d'export</h3>
+          <p>Un seul bouton « Exporter » (⌘E) ouvre une grande fenêtre : l'aperçu qui tourne à gauche, les réglages à droite (nom, format, taille, images par seconde, durée, fond), le poids estimé sous l'aperçu et une barre de progression pendant l'export. Les réglages proposés changent avec le format, et ceux qui ne marchent pas sont grisés plutôt que cachés (la transparence n'existe qu'en PNG). Échap pendant un export l'annule. Les derniers réglages sont gardés.</p>
+          <h3>Annuler et raccourcis</h3>
+          <Demo><button type="button" class="icon-btn" aria-label="Annuler"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 2.5 7 6 10.5M3 7h6.5a3.5 3.5 0 0 1 0 7H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="icon-btn" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 13.5 7 10 10.5M13 7H6.5a3.5 3.5 0 0 0 0 7H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><kbd>⌘</kbd><kbd>Z</kbd></span><span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>Z</kbd></span></Demo>
+          <p>Annuler et Rétablir sont deux boutons ronds dans la barre du haut, grisés quand il n'y a rien à annuler ou à rétablir (indispensables sur tablette et mobile, sans clavier). Chaque changement entre dans l'historique 400 ms après le dernier geste : glisser un slider compte pour une seule étape ; 100 étapes au plus. Le bouton <kbd>?</kbd> (ou la touche <kbd>?</kbd>) ouvre la liste des raccourcis. Une touche s'écrit avec <code>&lt;kbd&gt;</code> : une petite dalle blanche. Après une action qu'on peut regretter (supprimer un élément), le message rappelle <kbd>⌘</kbd><kbd>Z</kbd>.</p>
+        </DocSection>
+
+        <DocSection id="etats" title="États & expressions" lead="Ce que fait un personnage = un état (son comportement) + une expression (son visage). L'aperçu et les exports bouclent sur la paire choisie ; en direct, le micro fait passer d'Écoute à Parle.">
+          <DocTable
+            head={['État', 'Comportement', 'Quand']}
+            rows={[
+              ['<b>Repos</b>', 'Flotte, cligne, regarde autour selon le mode de regard.', 'Par défaut, en attente.'],
+              ['<b>Écoute</b>', "Fixe l'utilisateur, ouvre les yeux, pulse doucement.", "L'utilisateur écrit ou parle."],
+              ['<b>Réfléchit</b>', 'Yeux vers le haut, plissés, trois points qui rebondissent.', "L'agent prépare sa réponse."],
+              ['<b>Parle</b>', 'Bouche synchronisée, la boule pulse au rythme.', "L'agent répond (ou le micro capte une voix)."],
+            ]}
+          />
+          <h3>Expressions</h3>
+          <p>{EXPRESSIONS.join(' · ')}. Garder Neutre comme base, et réserver Fâché et Triste aux erreurs.</p>
+          <h3>Lecture</h3>
+          <Demo class="narrow"><div class="player full"><button type="button" class="icon-btn" aria-label="Lecture"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor" /></svg></button><input type="range" min="0" max="1" step="0.001" value="0.4" aria-label="Exemple" /><span class="ptime">1,2 / 3 s</span></div></Demo>
+          <p>L'aperçu est <b>en pause par défaut</b> : il n'est redessiné que quand un réglage change, ou quand la souris bouge (les yeux la suivent). Lecture (ou Espace) joue la boucle à <b>24 images par seconde</b>. Chaque image est dessinée en direct, sans cache : une image coûte quelques millisecondes, alors qu'un cache de la boucle prendrait des dizaines de Mo. Le flou vu à travers la matière Verre n'est calculé qu'une fois, tant que le fond ne change pas. La lecture s'arrête quand la fenêtre n'est plus au premier plan, et démarre toute seule avec le micro. La barre choisit l'instant affiché en pause, qui est aussi celui de l'export PNG.</p>
+        </DocSection>
+      </div></div>
+    </Card>
+  </div>
+</Base>
+
+<script>
+  // rails de mouvement
+  // Devant chaque --token de couleur cité dans la page : une pastille peinte avec le vrai token.
+  const probe = document.createElement('i');
+  document.body.append(probe);
+  document.querySelectorAll('.doc code').forEach((c) => {
+    const t = c.textContent?.trim() ?? '';
+    if (!/^--[a-z0-9-]+$/.test(t) || c.querySelector('.tok-sw')) return;
+    probe.style.background = '';
+    probe.style.background = `var(${t})`;
+    const cs = getComputedStyle(probe);
+    const isColor = cs.backgroundImage !== 'none' || cs.backgroundColor !== 'rgba(0, 0, 0, 0)';
+    if (!isColor) return;
+    const sw = document.createElement('i');
+    sw.className = 'tok-sw';
+    sw.style.background = `var(${t})`;
+    c.prepend(sw);
+  });
+  probe.remove();
+  document.querySelectorAll('[data-anim]').forEach((t) => t.addEventListener('click', () => t.classList.toggle('go')));
+
+  // sommaire : surligne la section visible
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#nav a')];
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (e.isIntersecting) links.forEach((a) => {
+        // section en cours : le bouton fantôme devient une capsule de verre (le même bouton de l'app)
+        const on = a.hash === `#${e.target.id}`;
+        a.classList.toggle('ghost', !on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }),
+    { root: document.getElementById('main'), rootMargin: '-20% 0px -70% 0px' },
+  );
+  document.querySelectorAll('.doc > section').forEach((s) => io.observe(s));
+</script>

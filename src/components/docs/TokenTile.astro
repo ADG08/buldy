@@ -1,0 +1,18 @@
+---
+import Card from '../ui/Card.astro';
+import { rich } from './rich';
+// Carte d'un token : aperçu (si couleur), nom, variable CSS, usage, et contraste sur le fond papier.
+interface Props { token?: string; name: string; use?: string; contrast?: string; min?: number; swatch?: boolean }
+const { token, name, use, contrast, min = 4.5, swatch = true } = Astro.props;
+// 4,5 pour du texte ; 3 suffit pour une surface ou un trait (min={3})
+const ok = contrast ? parseFloat(contrast.replace(',', '.')) >= min : undefined;
+---
+
+<Card flat class="tile">
+  {swatch && token && <div class="sw" style={`background:var(${token})`}></div>}
+  <b>{name}</b>
+  {token && <code>{token}</code>}
+  {use && <span set:html={rich(use)} />}
+  {contrast && <span class:list={['contrast', { low: !ok }]}>Contraste {contrast}{ok ? ' ✓' : ''}{min !== 4.5 ? ` (min. ${min})` : ''}</span>}
+  <slot />
+</Card>

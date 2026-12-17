@@ -1,0 +1,14 @@
+---
+// Deux cartes « À faire / À éviter » : des cartes à plat de l'app, avec un titre de section de panneau.
+// Les --tokens, <Composants> et .classes sont mis en forme automatiquement.
+import Card from '../ui/Card.astro';
+import PanelSection from '../ui/PanelSection.astro';
+import { rich } from './rich';
+interface Props { faire: string[]; eviter: string[] }
+const { faire, eviter } = Astro.props;
+---
+
+<div class="usage">
+  <Card flat class="do"><PanelSection title="À faire"><ul>{faire.map((t) => <li set:html={rich(t)} />)}</ul></PanelSection></Card>
+  <Card flat class="dont"><PanelSection title="À éviter"><ul>{eviter.map((t) => <li set:html={rich(t)} />)}</ul></PanelSection></Card>
+</div>

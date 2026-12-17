@@ -1,0 +1,123 @@
+/* Styles propres à la page design system (src/pages/design-system.astro). Les composants viennent de global.css. */
+/* La doc est construite avec les composants de l'app : <Card> (verre pour le sommaire, à plat pour tout ce qui défile),
+   <CardHead>, <PanelSection>, <Button>. Ce fichier ne fait que la mise en page. */
+.ds { position: relative; height: 100vh; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: var(--s-4); padding: var(--s-4); }
+.ds-nav { display: flex; flex-direction: column; }
+.ds-nav .scroll { padding-top: 0; }
+.ds-nav section { padding: var(--s-2) 0; }
+.ds-nav h3 { margin: var(--s-2) 0 var(--s-1) var(--s-3); }
+.nav-list { display: flex; flex-direction: column; gap: 2px; }
+.nav-list .btn { justify-content: flex-start; }
+.ds-nav .back { margin: auto var(--s-4) var(--s-4); justify-content: center; }
+
+.ds-main.card { display: flex; flex-direction: column; overflow: hidden; }
+.ds-scroll { padding: 0; }
+.ds-scroll::-webkit-scrollbar { width: 10px; }
+.ds-scroll::-webkit-scrollbar-thumb { background: rgb(var(--ink-rgb) / .12); border-radius: var(--r-pill); border: 3px solid transparent; background-clip: padding-box; }
+.doc { max-width: 880px; margin: 0 auto; padding: var(--s-12) var(--s-8) var(--s-16); }
+
+.page { padding: 0; border: 0; margin: 0 0 var(--s-16); scroll-margin-top: var(--s-8); }
+.page > h2 { margin: 0 0 var(--s-2); font-size: var(--text-page); font-weight: var(--w-strong); letter-spacing: var(--track-page); font-family: var(--font-display); }
+.page > .lead { margin: 0 0 var(--s-6); max-width: 640px; font-size: var(--text-lead); line-height: var(--lh-prose); color: var(--ink-2); }
+.page h3 { margin: var(--s-8) 0 var(--s-3); }
+.page p { margin: var(--s-3) 0 0; max-width: 640px; line-height: var(--lh-prose); color: var(--ink-2); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-8); align-items: center; }
+.hero h1 { margin: 0; font-weight: var(--w-strong); font-size: var(--text-display); line-height: var(--lh-tight); letter-spacing: var(--track-display); font-family: var(--font-display); }
+.hero p { font-size: var(--text-lead); }
+.hero .btns { margin-top: var(--s-6); }
+.hero-orb { width: 140px; height: 140px; }
+
+/* surfaces de démonstration : blanches et nettes, pas de gris */
+.demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-6); }
+.demo.col { flex-direction: column; align-items: stretch; }
+.grid { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.tile { padding: var(--s-3); }
+.tile .sw { height: 64px; border-radius: var(--r-sm); margin-bottom: var(--s-3); box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / .06); }
+.tile b { display: block; font-size: var(--text-base); margin-bottom: 2px; }
+.tile span { display: block; font-size: var(--text-sm); line-height: var(--lh-prose); color: var(--ink-3); margin-top: var(--s-1); }
+/* un token, un composant ou une classe cités dans la doc : jamais coupés en fin de ligne */
+code { font: var(--text-sm) var(--font-mono); color: var(--accent-text); background: rgb(var(--violet-rgb) / .08); padding: 0 var(--s-2); border-radius: var(--r-xs); white-space: nowrap; display: inline-flex; align-items: center; gap: var(--s-1); vertical-align: baseline; line-height: var(--lh-base); }
+/* pastille ajoutée devant un token de couleur (la valeur vient du vrai token) */
+code .tok-sw { width: 10px; height: 10px; border-radius: var(--r-pill); flex: none; box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / .15); }
+
+.table-card { margin-top: var(--s-4); padding: var(--s-2) var(--s-3); }
+table { width: 100%; border-collapse: collapse; }
+tbody tr:last-child td { border-bottom: 0; }
+th, td { text-align: left; vertical-align: top; padding: var(--s-2) var(--s-3); border-bottom: 1px solid rgb(var(--ink-rgb) / .07); }
+th, td { color: var(--ink-2); }
+
+.usage { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin-top: var(--s-6); }
+.usage .card { padding: var(--s-1) var(--s-5); }
+.usage h3 { color: var(--ink); }
+.usage ul { margin: 0; padding-left: var(--s-5); line-height: var(--lh-prose); color: var(--ink-2); }
+
+.type-row { display: grid; grid-template-columns: 200px 1fr; align-items: start; gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid rgb(var(--ink-rgb) / .07); }
+.type-row .meta { display: flex; flex-direction: column; gap: var(--s-1); font-size: var(--text-sm); color: var(--ink-3); }
+.type-row .meta b { font-size: var(--text-base); color: var(--ink); }
+.type-row .meta code { align-self: flex-start; }
+.type-row > span:last-child { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.type-use { font-size: var(--text-sm); color: var(--ink-3); }
+
+.radius-box { width: 72px; height: 72px; margin-bottom: var(--s-2); background: var(--paper-0); box-shadow: var(--elev-2), var(--light-slab); }
+.spacing-row i { display: block; height: 12px; border-radius: var(--r-pill); background: var(--violet-soft); }
+
+.track { position: relative; width: 260px; height: 50px; padding: 2px; border-radius: var(--r-pill); cursor: pointer; background: var(--paper-3); box-shadow: var(--well); }
+.track .ease { position: absolute; left: 2px; width: 46px; height: 46px; border-radius: var(--r-pill); background: var(--gel);
+  box-shadow: var(--glow-violet), inset 1.5px 1.5px 1px var(--paper-0); transition: left var(--dur, var(--dur-slow)) var(--spring); }
+.track.ease-out .ease { transition-timing-function: var(--ease-out); }
+.track.go .ease { left: calc(100% - 48px); }
+.motion { display: grid; grid-template-columns: 276px 1fr; align-items: center; gap: var(--s-4); }
+
+.pill-demo { width: 100%; max-width: 420px; margin: 0; }
+
+/* exemple « verre » : le seul endroit du contenu avec un vrai flou */
+.stage-bg { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); padding: var(--s-8); border-radius: var(--r-md); overflow: hidden;
+  background: radial-gradient(circle at 18% 40%, var(--violet-mist) 0 14%, transparent 15%), radial-gradient(circle at 72% 60%, var(--mint-soft) 0 11%, transparent 12%),
+    repeating-linear-gradient(118deg, transparent 0 40px, rgb(var(--shade) / .12) 40px 70px), linear-gradient(120deg, var(--bg-1), var(--bg-3)); }
+.glass-sample { width: 220px; height: 130px; padding: var(--s-4); display: flex; align-items: flex-end; font-weight: var(--w-strong); }
+.layout-demo { display: grid; grid-template-columns: 1fr 2.4fr 1fr; gap: var(--s-2); height: 190px; padding: var(--s-4); }
+.layout-demo .card-head { padding: var(--s-3); }
+.layout-demo .card-head h2 { font-size: var(--text-base); }
+.iris-card.card { width: 300px; padding: var(--s-6); border-radius: var(--r-lg); background: var(--iris); box-shadow: var(--elev-3), var(--glass-inset); }
+.iris-card p { margin: var(--s-1) 0 var(--s-4); font-size: var(--text-sm); color: var(--ink-2); }
+.tile .contrast { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tile .contrast.low { color: var(--alert); }
+.nest { --pad: var(--s-3); width: 120px; height: 90px; padding: var(--pad); border-radius: var(--r-lg); background: var(--violet-soft); flex: none; }
+.nest > div { height: 100%; border-radius: calc(var(--r-lg) - var(--pad)); background: var(--paper-0); box-shadow: var(--elev-2); }
+.spacing-row { display: grid; grid-template-columns: 70px auto 1fr; align-items: center; gap: var(--s-3); }
+.elev-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); }
+.elev-row > div > div, .fx-row > div > div { height: 72px; border-radius: var(--r-md); background: var(--paper-0); margin-bottom: var(--s-3); }
+.fx-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+.fx-row .fx-well { background: var(--paper-3); }
+.fx-row .fx-gel { background: var(--gel); }
+.states.card { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--s-2) var(--s-4); padding: var(--s-5); margin-bottom: var(--s-4); }
+.states-cell { display: flex; align-items: center; min-height: 64px; min-width: 0; }
+.states-cell .lib-item { width: 88px; }
+.states-cell select { max-width: 100%; }
+/* états forcés pour les composants générés (le HTML vient de markup.ts) */
+.force-hover .lib-item img { transform: translateY(-3px) scale(1.02); }
+.force-hover .lib-item .more, .force-focus .lib-item .more { opacity: 1; }
+.force-focus .lib-item img { box-shadow: var(--ring-focus), var(--elev-2); }
+.force-drag .lib-item { opacity: .45; }
+
+/* mise en page des exemples (au lieu de styles en ligne) */
+.page p.intro { margin: 0 0 var(--s-4); }
+.page p.aside { margin: 0; max-width: 420px; }
+.demo.wide { gap: var(--s-6); }
+.demo.wider { gap: var(--s-8); }
+.demo.tight { gap: var(--s-2); }
+.demo.narrow { max-width: 420px; }
+.demo.bare { display: block; padding: 0; }
+.demo.top { align-items: flex-start; }
+.demo .full { width: 100%; }
+.spacing-row .hint { margin: 0; }
+.states-cell > div { width: 100%; }
+
+
+/* menus, fenêtres et messages posés dans la page (dans le studio, ils flottent) */
+.demo-static.pop { position: static; animation: none; }
+.demo-static.menu { width: 200px; }
+.demo-static.dlg { width: 320px; }
+.lib-demo { width: 240px; }
+.lib-demo .lib-current { margin: 0 0 var(--s-2); }
