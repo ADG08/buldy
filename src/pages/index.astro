@@ -1,0 +1,253 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/ui/Card.astro';
+import CardHead from '../components/ui/CardHead.astro';
+import PanelSection from '../components/ui/PanelSection.astro';
+import Seg from '../components/ui/Seg.astro';
+import Slider from '../components/ui/Slider.astro';
+import ColorField from '../components/ui/ColorField.astro';
+import Check from '../components/ui/Check.astro';
+import Button from '../components/ui/Button.astro';
+import FileButton from '../components/ui/FileButton.astro';
+import IconButton from '../components/ui/IconButton.astro';
+import { SEG } from '../data/studio';
+---
+
+<Base title="Buldy · studio de personnages">
+  <div class="app" id="app">
+    <Card as="aside" class="panel" id="leftPanel">
+      <CardHead title="Propriétés" toggle="left" />
+      <div class="scroll">
+        <PanelSection title="Préréglages"><div class="chips" id="presets"></div></PanelSection>
+
+        <PanelSection title="Forme">
+          <Seg k="shape" options={SEG.shape} />
+          <Seg k="material" options={SEG.material} />
+          <ColorField label="Couleur" k="color" />
+          <ColorField label="Reflet" k="accent" />
+          <Slider label="Taille" k="size" min={0.4} max={1.6} step={0.01} />
+          <Slider label="Position X" k="x" min={0} max={1000} step={1} />
+          <Slider label="Position Y" k="y" min={0} max={1000} step={1} />
+          <div class="row"><span></span><Button small id="centerBtn" title="Recentrer le personnage (C, ou double-clic dessus)">Centrer</Button></div>
+          <p class="hint">Tu peux aussi le glisser dans l'aperçu ; double-clic ou <kbd>C</kbd> pour le recentrer.</p>
+        </PanelSection>
+
+        <PanelSection title="Contour">
+          <Slider label="Côtés" k="contour.sides" min={0} max={8} step={1} />
+          <Slider label="Arrondi" k="contour.round" min={0} max={1} step={0.01} />
+          <Slider label="Pointes" k="contour.spikes" min={0} max={24} step={1} />
+          <Slider label="Longueur" k="contour.spikeLen" min={0} max={0.8} step={0.01} />
+          <Slider label="Finesse" k="contour.spikeSharp" min={0} max={1} step={0.01} />
+          <Slider label="Bosses" k="contour.bumps" min={0} max={12} step={1} />
+          <Slider label="Relief" k="contour.bumpH" min={0} max={0.25} step={0.005} />
+          <Slider label="Orientation °" k="contour.rot" min={-180} max={180} step={1} />
+          <Slider label="Tourne" k="contour.spin" min={-3} max={3} step={1} />
+          <Slider label="Largeur" k="contour.sx" min={0.5} max={1.6} step={0.01} />
+          <Slider label="Hauteur" k="contour.sy" min={0.5} max={1.6} step={0.01} />
+          <Slider label="Penché °" k="contour.tilt" min={-45} max={45} step={1} />
+          <Slider label="Fonte" k="contour.melt" min={-1} max={1} step={0.01} />
+          <Slider label="Œuf" k="contour.egg" min={-1} max={1} step={0.01} />
+          <Slider label="Frémir" k="contour.tremble" min={0} max={1} step={0.01} />
+          <p class="hint">Côtés : 0 = rond, 3 = triangle, 4 = carré… Orientation tourne les côtés, pointes et bosses ; Tourne les fait tourner pendant la boucle (tours par boucle, négatif = l'autre sens). Fonte : il coule vers le bas (négatif : vers le haut). Œuf : plus fin en haut.</p>
+        </PanelSection>
+
+        <PanelSection title="Rendu">
+          <Slider label="Lumière °" k="render.light" min={-180} max={180} step={1} />
+          <Slider label="Brillance" k="render.spec" min={0} max={1.5} step={0.01} />
+          <Slider label="Reflet" k="render.specSize" min={0.3} max={2.5} step={0.01} />
+          <Slider label="Douceur" k="render.specSoft" min={0} max={1} step={0.01} />
+          <Slider label="Liseré" k="render.rim" min={0} max={2} step={0.01} />
+          <Slider label="Épaisseur" k="render.rimW" min={0.2} max={2.5} step={0.01} />
+          <Slider label="Profondeur" k="render.depth" min={0} max={2} step={0.01} />
+          <Slider label="Lueur" k="render.glow" min={0} max={1.5} step={0.01} />
+          <Slider label="Opacité" k="render.opacity" min={0.1} max={1} step={0.01} />
+          <Slider label="Contour" k="render.outline" min={0} max={30} step={1} />
+          <ColorField label="Couleur" k="render.outlineColor" />
+          <p class="hint">Brillance et Reflet : force et taille de la tache de lumière. Liseré : la lumière colorée (couleur « Reflet ») sur le bord. Lueur : un halo autour de la forme.</p>
+        </PanelSection>
+
+        <PanelSection title="Yeux">
+          <Seg k="eyes.style" options={SEG.eyes} />
+          <Slider label="Visage" k="faceSize" min={0.2} max={2.5} step={0.01} />
+          <ColorField label="Couleur" k="eyes.color" />
+          <Slider label="Taille" k="eyes.size" min={0.4} max={2} step={0.01} />
+          <Slider label="Écart" k="eyes.spacing" min={0.3} max={2} step={0.01} />
+          <Slider label="Largeur" k="eyes.w" min={0.3} max={3} step={0.01} />
+          <Slider label="Haut. œil" k="eyes.h" min={0.1} max={3} step={0.01} />
+          <Slider label="Position" k="eyes.height" min={-1} max={1} step={0.01} />
+          <div class="checks">
+            <Check label="Reflet" k="eyes.highlight" />
+            <Check label="Lueur" k="eyes.glow" />
+            <Check label="Bouche" k="mouth" />
+            <Check label="Joues" k="cheeks" />
+          </div>
+          <Slider label="Bouche" k="mouthSize" min={0.2} max={3} step={0.01} show="mouth=true" />
+          <Slider label="Bouche ↕" k="mouthPos" min={0} max={3} step={0.01} show="mouth=true" />
+        </PanelSection>
+
+        <PanelSection title="Regard">
+          <Seg k="look" options={SEG.look} />
+          <Slider label="Vitesse" k="gaze.speed" min={0.2} max={4} step={0.1} />
+          <Slider label="Amplitude" k="gaze.amp" min={0} max={1.5} step={0.05} />
+          <Slider label="Regards" k="gaze.count" min={1} max={8} step={1} show="look=balade" />
+          <p class="hint">Vitesse : rapidité des mouvements d'yeux. Regards : nombre de directions par boucle.</p>
+          <p class="hint" data-show="look=elements">Les yeux sautent d'un élément à l'autre (ajoute-en plus bas).</p>
+          <p class="hint" data-show="look=souris">En export, la souris est remplacée par « Balade ».</p>
+        </PanelSection>
+
+        <PanelSection title="Animation">
+          <Slider label="Flotter" k="anim.float" min={0} max={1} step={0.01} />
+          <Slider label="Respirer" k="anim.breathe" min={0} max={1} step={0.01} />
+          <Slider label="Onduler" k="anim.wobble" min={0} max={2} step={0.01} show="shape=blob" />
+          <Slider label="Boucle (s)" k="loop" min={1.5} max={6} step={0.5} />
+          <div class="checks"><Check label="Clignement" k="anim.blink" /></div>
+        </PanelSection>
+
+        <PanelSection title="Fond">
+          <Seg k="bg.type" options={SEG.bg} />
+          <ColorField label="Couleur 1" k="bg.c1" show="bg.type=uni|degrade|radial|image" />
+          <ColorField label="Couleur 2" k="bg.c2" show="bg.type=degrade|radial" />
+          <div data-show="bg.type=image">
+            <FileButton id="bgFile" accept="image/*">Importer une image</FileButton>
+            <Slider label="Flou" k="bg.blur" min={0} max={40} step={1} />
+            <Slider label="Assombrir" k="bg.dim" min={0} max={0.8} step={0.01} />
+          </div>
+          <Slider label="Grain" k="grain" min={0} max={1} step={0.01} />
+          <h4>Cadre</h4>
+          <Seg k="frame" options={SEG.frame} />
+          <div class="checks"><Check label="Ombre au sol" k="shadow" /></div>
+        </PanelSection>
+
+        <PanelSection title="Éléments">
+          <div class="btns">
+            <FileButton id="stickerFile" accept="image/*" multiple>+ Image / icône</FileButton>
+            <Button id="addSpark">+ Étincelle</Button>
+          </div>
+          <div id="stickers"></div>
+        </PanelSection>
+      </div>
+    </Card>
+
+    <main class="center">
+      <Card as="section" class="viewport">
+        <div class="topbar">
+          <div class="brand"><span class="orb"></span><span class="name">Buldy</span> <small>studio</small></div>
+          <div class="tool-group">
+            <Button id="random" title="Personnage aléatoire" aria-label="Aléatoire">🎲<span class="lbl"> Aléatoire</span></Button>
+            <Button id="micBtn" title="Le personnage écoute, puis parle quand tu parles" aria-label="Micro">🎤<span class="lbl"> Micro</span></Button>
+          </div>
+          <div class="tool-group">
+            <button type="button" class="icon-btn" id="undoBtn" title="Annuler (⌘Z / Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 2.5 7 6 10.5M3 7h6.5a3.5 3.5 0 0 1 0 7H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="icon-btn" id="redoBtn" title="Rétablir (⌘⇧Z / Ctrl+Y)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 13.5 7 10 10.5M13 7H6.5a3.5 3.5 0 0 0 0 7H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <span class="grow"></span>
+          <Button variant="primary" id="exportOpen" title="Exporter en PNG, GIF ou vidéo (⌘E)">Exporter</Button>
+          <button type="button" class="icon-btn kbd-btn" id="keysBtn" title="Raccourcis clavier (?)" aria-label="Raccourcis clavier">?</button>
+          <IconButton href="/design-system" title="Design system">◐</IconButton>
+        </div>
+        <div class="stagebox" id="stagebox">
+          <div class="canvas-wrap" id="canvasWrap"><canvas id="c" width="1000" height="1000"></canvas></div>
+        </div>
+        <div class="bars">
+          <span class="bar-label">Lecture</span>
+          <div class="player">
+            <button type="button" class="icon-btn" id="playBtn" aria-label="Lecture" aria-pressed="false"></button>
+            <input type="range" id="scrub" min="0" max="1" step="0.001" value="0" aria-label="Instant de la boucle" />
+            <span class="ptime" id="ptime"></span>
+          </div>
+          <span class="bar-label">État</span><Seg k="etat" id="etats" />
+          <span class="bar-label">Expression</span><Seg k="expression" id="exprs" class="grid5" />
+        </div>
+        <IconButton edge="left" toggle="left" title="Afficher les propriétés" icon="right" />
+        <IconButton edge="right" toggle="right" title="Afficher les agents" icon="left" />
+      </Card>
+
+    </main>
+
+    <Card as="aside" class="library" id="rightPanel">
+      <CardHead title="Agents" small="/ Groupes" toggle="right" />
+      <div class="lib-top">
+        <input type="search" class="text-input" id="libSearch" placeholder="Rechercher" aria-label="Rechercher un agent" autocomplete="off" />
+        <IconButton id="libMenu" title="Plus d'options" menu>⋯</IconButton>
+        <input type="file" id="jsonImport" accept=".json,application/json" multiple hidden />
+      </div>
+      <div class="lib-current" id="libCurrent">
+        <div class="lib-status" id="libStatus"></div>
+        <div class="btns">
+          <Button variant="primary" id="libSave">Enregistrer</Button>
+          <Button id="libUpdate" hidden>Mettre à jour</Button>
+        </div>
+      </div>
+      <div class="scroll">
+        <div id="lib"></div>
+        <Button variant="ghost" small id="groupAdd">+ Nouveau groupe</Button>
+        <p class="hint">Clic : ouvrir · ⋯ : renommer, dupliquer, déplacer, exporter · glisse un agent sur un groupe pour le ranger.</p>
+      </div>
+    </Card>
+
+    <!-- tablette et mobile : voile derrière un panneau ouvert, et onglets en bas (mobile) -->
+    <div class="scrim" id="scrim" hidden></div>
+    <nav class="mtabs" aria-label="Panneaux">
+      <button type="button" data-open="left" aria-expanded="false"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="7" cy="6" r="2.2" fill="var(--paper-0)" stroke="currentColor" stroke-width="1.6"/><circle cx="13" cy="14" r="2.2" fill="var(--paper-0)" stroke="currentColor" stroke-width="1.6"/></svg>Réglages</button>
+      <button type="button" data-open="right" aria-expanded="false"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="3" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="11" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="11" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Agents</button>
+    </nav>
+  </div>
+</Base>
+
+<dialog class="pop card dlg keys-dlg" id="keysDlg" aria-labelledby="keysTitle">
+  <form method="dialog">
+    <header class="dlg-head">
+      <h2 id="keysTitle">Raccourcis</h2>
+      <button class="icon-btn" value="cancel" aria-label="Fermer" title="Fermer (Échap)">×</button>
+    </header>
+    <dl class="keys">
+      <dt><kbd>⌘</kbd><kbd>Z</kbd></dt><dd>Annuler</dd>
+      <dt><kbd>⌘</kbd><kbd>⇧</kbd><kbd>Z</kbd> ou <kbd>⌘</kbd><kbd>Y</kbd></dt><dd>Rétablir</dd>
+      <dt><kbd>⌘</kbd><kbd>S</kbd></dt><dd>Enregistrer l'agent (ou le mettre à jour)</dd>
+      <dt><kbd>⌘</kbd><kbd>E</kbd></dt><dd>Exporter</dd>
+      <dt><kbd>Espace</kbd></dt><dd>Lecture / pause</dd>
+      <dt><kbd>R</kbd></dt><dd>Personnage aléatoire</dd>
+      <dt><kbd>C</kbd></dt><dd>Recentrer le personnage</dd>
+      <dt><kbd>1</kbd> … <kbd>4</kbd></dt><dd>État : Repos, Écoute, Réfléchit, Parle</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Panneau Propriétés, panneau Agents</dd>
+      <dt><kbd>Suppr</kbd></dt><dd>Supprimer l'élément sélectionné</dd>
+      <dt><kbd>?</kbd></dt><dd>Cette aide</dd>
+    </dl>
+    <p class="hint">Sur Windows et Linux, <kbd>Ctrl</kbd> remplace <kbd>⌘</kbd>. Les raccourcis à une touche ne marchent pas pendant qu'on tape dans un champ.</p>
+  </form>
+</dialog>
+
+<dialog class="pop card dlg export-dlg" id="exportDlg" aria-labelledby="expTitle">
+  <form method="dialog">
+    <header class="dlg-head">
+      <h2 id="expTitle">Exporter</h2>
+      <button class="icon-btn" value="cancel" aria-label="Fermer" title="Fermer (Échap)">×</button>
+    </header>
+    <div class="exp-body">
+      <div class="exp-preview">
+        <div class="exp-frame" id="expFrame"><canvas id="expCanvas" width="560" height="560"></canvas></div>
+        <p class="exp-meta" id="expMeta"></p>
+      </div>
+      <div class="exp-form">
+        <label class="field"><span>Nom du fichier</span><input class="text-input" id="expName" autocomplete="off" spellcheck="false"></label>
+        <div class="field"><span>Format</span><Seg id="expFormat" local options={[{ v: 'png', label: 'PNG' }, { v: 'gif', label: 'GIF' }, { v: 'video', label: 'Vidéo' }]} /></div>
+        <div class="field"><span>Taille (px)</span><Seg id="expSize" local /></div>
+        <div class="field" data-for="gif video"><span>Images par seconde</span><Seg id="expFps" local /></div>
+        <div class="field" data-for="gif video"><span>Durée</span><Seg id="expLoops" local /></div>
+        <div class="field"><span>Fond</span><Seg id="expBg" local options={[{ v: 'on', label: 'Avec fond' }, { v: 'off', label: 'Transparent' }]} /></div>
+        <p class="hint" id="expHint"></p>
+      </div>
+    </div>
+    <footer class="dlg-actions">
+      <div class="exp-progress" id="expProgress" hidden><span></span></div>
+      <button class="btn ghost" value="cancel">Annuler</button>
+      <button class="btn primary" type="button" id="expGo">Exporter</button>
+    </footer>
+  </form>
+</dialog>
+
+<script>
+  // Le moteur du studio (canvas, yeux, états, exports) : bundlé par Astro, chargé une fois.
+  import '../scripts/gif.js';
+  import '../scripts/studio.js';
+</script>
