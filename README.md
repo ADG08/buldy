@@ -19,6 +19,10 @@ Avant le premier `npm test` : `npx playwright install chromium`.
 
 Node 22.23.4 ou plus récent (version paire).
 
+## API
+
+Le dossier `api/` contient l'API en Ruby on Rails, avec Postgres. Elle servira aux comptes, à la synchronisation des agents et au serveur MCP. Le studio marche sans elle. Pour la lancer, voir [api/README.md](api/README.md).
+
 ## Structure
 
 ```text
@@ -49,8 +53,10 @@ src/
     global.css             tokens (:root) et styles des composants
     docs.css               mise en page de la doc
 tests/                     tests Playwright (studio, mise en page, design system)
+api/                       API Rails (voir api/README.md)
 .github/
-  workflows/ci.yml         vérifications de chaque PR
+  workflows/ci.yml         vérifications du studio
+  workflows/api.yml        vérifications de l'API (générées par Rails)
   dependabot.yml           mises à jour des dépendances
 ```
 
@@ -75,12 +81,13 @@ tests/                     tests Playwright (studio, mise en page, design system
 
 Une PR = un sujet. Elle dit ce qui change, pourquoi, et comment le vérifier (modèle dans `.github/pull_request_template.md`). On fusionne en *squash* pour garder un historique lisible.
 
-Chaque PR passe trois vérifications (`.github/workflows/ci.yml`) :
+Chaque PR passe ces vérifications (`.github/workflows/`) :
 
 | Vérification          | Ce qu'elle fait                                                          |
 | :-------------------- | :----------------------------------------------------------------------- |
 | Lint, types et build  | `npm run lint`, `npm run check`, `npm run build`                          |
 | Tests Playwright      | le site construit, testé sur trois tailles d'écran ; rapport joint à chaque passage |
 | Sécurité              | `npm audit` (bloque sur une faille élevée) et recherche de secrets dans l'historique |
+| API (si `api/` change) | Brakeman, bundler-audit, RuboCop et Minitest sur un vrai Postgres (`.github/workflows/api.yml`) |
 
 Dependabot ouvre chaque lundi une PR groupée pour les dépendances.
