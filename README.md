@@ -23,6 +23,14 @@ Node 22.23.4 ou plus récent (version paire).
 
 Le dossier `api/` contient l'API en Ruby on Rails, avec Postgres. Elle servira aux comptes, à la synchronisation des agents et au serveur MCP. Le studio marche sans elle. Pour la lancer, voir [api/README.md](api/README.md).
 
+Pour relier le studio à l'API, donne son adresse au build avec `API_URL` (déclarée avec `astro:env` dans `astro.config.mjs`) :
+
+```bash
+API_URL=http://localhost:3000 npx astro dev --background
+```
+
+Sans `API_URL`, le bouton de connexion n'apparaît pas et tout le reste marche pareil.
+
 ## Structure
 
 ```text

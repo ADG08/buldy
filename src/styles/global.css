@@ -549,6 +549,12 @@ input[type=color]:focus-visible { outline: none; box-shadow: var(--ring-focus), 
 /* ---------- raccourcis ---------- */
 .icon-btn:disabled { opacity: .4; cursor: default; box-shadow: none; }
 .keys-dlg { width: min(440px, calc(100vw - 32px)); }
+/* connexion : une fenêtre avec un bouton par fournisseur, puis l'avatar dans la barre du haut */
+.connexion-dlg { width: min(400px, calc(100vw - 32px)); }
+.connexion-choix { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
+.connexion-choix .btn { justify-content: center; }
+.compte-btn.is-avatar { padding: 0; overflow: hidden; }
+.compte-btn .avatar { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .keys { display: grid; grid-template-columns: auto 1fr; gap: var(--s-2) var(--s-4); margin: var(--s-4) 0 0; align-items: center; }
 .keys dt { white-space: nowrap; color: var(--ink-3); font-size: var(--text-sm); }
 .keys dd { margin: 0; }

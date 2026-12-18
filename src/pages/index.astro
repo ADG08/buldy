@@ -141,6 +141,7 @@ import { SEG } from '../data/studio';
           <Button variant="primary" id="exportOpen" title="Exporter en PNG, GIF ou vidéo (⌘E)">Exporter</Button>
           <button type="button" class="icon-btn kbd-btn" id="keysBtn" title="Raccourcis clavier (?)" aria-label="Raccourcis clavier"><Icon name="help" /></button>
           <IconButton href="/design-system" title="Design system"><Icon name="swatch" /></IconButton>
+          <button type="button" class="icon-btn compte-btn" id="compteBtn" title="Se connecter" aria-label="Se connecter" aria-haspopup="dialog" hidden><Icon name="user" /></button>
         </div>
         <div class="stagebox" id="stagebox">
           <div class="canvas-wrap" id="canvasWrap"><canvas id="c" width="1000" height="1000"></canvas></div>
@@ -190,6 +191,21 @@ import { SEG } from '../data/studio';
     </nav>
   </div>
 </Base>
+
+<dialog class="pop card dlg connexion-dlg" id="connexionDlg" aria-labelledby="connexionTitle">
+  <form method="dialog">
+    <header class="dlg-head">
+      <h2 id="connexionTitle">Se connecter</h2>
+      <button class="icon-btn" value="cancel" aria-label="Fermer" title="Fermer (Échap)"><Icon name="close" /></button>
+    </header>
+    <p>Le studio marche sans compte. Avec un compte, tu retrouves tes agents sur tous tes appareils.</p>
+    <div class="connexion-choix">
+      <Button data-fournisseur="github"><Icon name="github" />Continuer avec GitHub</Button>
+      <Button data-fournisseur="google_oauth2"><Icon name="google" />Continuer avec Google</Button>
+      {import.meta.env.DEV && <Button variant="ghost" data-fournisseur="developer"><Icon name="user" />Compte de test (local)</Button>}
+    </div>
+  </form>
+</dialog>
 
 <dialog class="pop card dlg keys-dlg" id="keysDlg" aria-labelledby="keysTitle">
   <form method="dialog">
@@ -246,4 +262,5 @@ import { SEG } from '../data/studio';
   // Le moteur du studio (canvas, yeux, états, exports) : bundlé par Astro, chargé une fois.
   import '../scripts/gif.js';
   import '../scripts/studio.js';
+  import '../scripts/compte';
 </script>
