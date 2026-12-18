@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4329;
 const CI = !!process.env.CI;
+export const API_URL = 'http://api.buldy.test';
 
 export default defineConfig({
   testDir: 'tests',
@@ -26,6 +27,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npx astro preview --port ${PORT} --ignore-lock`,
     url: `http://localhost:${PORT}`,
+    // une API fictive : les tests la simulent avec page.route (voir tests/connexion.spec.ts)
+    env: { API_URL },
     reuseExistingServer: !CI,
     timeout: 120_000,
   },

@@ -1,10 +1,14 @@
 import { expect, type Page } from '@playwright/test';
+import { API_URL } from '../playwright.config';
 
 /** Ouvre le studio sur un état neuf et relève les erreurs de la page. */
 export async function openStudio(page: Page) {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  // les réponses de l'API simulée (401 compris) ne sont pas des erreurs du studio
+  page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.startsWith(API_URL)) errors.push(m.text()); });
+  // par défaut, personne n'est connecté
+  await page.route(`${API_URL}/moi`, (r) => r.fulfill({ status: 401, json: { erreur: 'non connecté' } }));
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();

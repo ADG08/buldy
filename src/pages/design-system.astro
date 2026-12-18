@@ -203,6 +203,7 @@ const THUMB_CIEL = svg('<rect width="100" height="100" fill="#0a95ff"/><circle c
             faire={['Une icône du jeu, à --icon (16 px).', 'Un aria-label sur le bouton qui la porte.', 'Une nouvelle icône ajoutée à icons.ts, sur la même grille.']}
             eviter={['Un emoji (🎲, 🎤) : son dessin change selon le système.', 'Un caractère (×, ⋯, ◐) : il se centre mal.', 'Un SVG recopié dans une page.']}
           />
+          <p>Exception : les logos <code>github</code> et <code>google</code>, pleins et dans leurs couleurs, parce que leurs chartes l'imposent. Ils ne servent que sur les boutons de connexion.</p>
         </DocSection>
 
         <DocSection id="boutons" title="Boutons" lead="Des capsules de verre clair, avec un bord lumineux et de l'épaisseur. Un seul bouton en verre irisé par zone, pour l'action la plus importante.">
@@ -407,6 +408,18 @@ const THUMB_CIEL = svg('<rect width="100" height="100" fill="#0a95ff"/><circle c
           />
           <h3>Fenêtre d'export</h3>
           <p>Un seul bouton « Exporter » (⌘E) ouvre une grande fenêtre : l'aperçu qui tourne à gauche, les réglages à droite (nom, format, taille, images par seconde, durée, fond), le poids estimé sous l'aperçu et une barre de progression pendant l'export. Les réglages proposés changent avec le format, et ceux qui ne marchent pas sont grisés plutôt que cachés (la transparence n'existe qu'en PNG). Échap pendant un export l'annule. Les derniers réglages sont gardés.</p>
+          <h3>Connexion</h3>
+          <Demo>
+            <div class="pop card dlg connexion-dlg" style="position: static">
+              <header class="dlg-head"><h2>Se connecter</h2></header>
+              <p>Le studio marche sans compte. Avec un compte, tu retrouves tes agents sur tous tes appareils.</p>
+              <div class="connexion-choix">
+                <Button><Icon name="github" />Continuer avec GitHub</Button>
+                <Button><Icon name="google" />Continuer avec Google</Button>
+              </div>
+            </div>
+          </Demo>
+          <p>Un bouton rond <Icon name="user" /> au bout de la barre du haut ouvre cette fenêtre. Une fois connecté, il montre l'avatar, et ouvre un menu avec l'e-mail et « Se déconnecter ». Le studio marche sans compte : sans <code>API_URL</code>, ou si l'API ne répond pas, le bouton n'apparaît pas. Au retour de GitHub ou Google, un message dit si la connexion a abouti.</p>
           <h3>Annuler et raccourcis</h3>
           <Demo><button type="button" class="icon-btn" aria-label="Annuler"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 2.5 7 6 10.5M3 7h6.5a3.5 3.5 0 0 1 0 7H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="icon-btn" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 13.5 7 10 10.5M13 7H6.5a3.5 3.5 0 0 0 0 7H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><kbd>⌘</kbd><kbd>Z</kbd></span><span><kbd>⌘</kbd><kbd>⇧</kbd><kbd>Z</kbd></span></Demo>
           <p>Annuler et Rétablir sont deux boutons ronds dans la barre du haut, grisés quand il n'y a rien à annuler ou à rétablir (indispensables sur tablette et mobile, sans clavier). Chaque changement entre dans l'historique 400 ms après le dernier geste : glisser un slider compte pour une seule étape ; 100 étapes au plus. Le bouton <kbd>?</kbd> (ou la touche <kbd>?</kbd>) ouvre la liste des raccourcis. Une touche s'écrit avec <code>&lt;kbd&gt;</code> : une petite dalle blanche. Après une action qu'on peut regretter (supprimer un élément), le message rappelle <kbd>⌘</kbd><kbd>Z</kbd>.</p>
