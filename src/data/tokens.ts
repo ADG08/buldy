@@ -45,12 +45,25 @@ export const MISE_EN_PAGE = [
   { token: '--gap-app', value: '16 (--s-4)', use: "Tour de l'écran et écart entre les cartes" },
   { token: '--pad-card', value: '20 (--s-5)', use: 'Marge intérieure de toutes les cartes de verre' },
   { token: '--pad-ctl-y / -x', value: '8 × 16', use: 'Marge intérieure des boutons' },
-  { token: '--ctl-sm / --ctl-md', value: '28 / 36', use: 'Les 2 hauteurs de contrôle' },
+  { token: '--ctl-sm / --ctl-md', value: '28 / 36', use: 'Les 2 hauteurs de contrôle (36 / 44 au doigt)' },
+  { token: '--drawer-w', value: '340', use: 'Largeur d\'un tiroir sur tablette' },
+  { token: '--tabbar-h / --tab-h', value: '64 / 48', use: 'Barre d\'onglets du mobile, et un onglet' },
+  { token: '--icon', value: '16', use: 'Taille des icônes' },
+];
+
+// Qui passe devant qui. Toujours un de ces tokens, jamais un nombre posé au hasard.
+export const SUPERPOSITION = [
+  { token: '--z-edge', value: '3', use: 'Boutons posés sur le bord d\'une carte' },
+  { token: '--z-scrim', value: '55', use: 'Voile derrière un tiroir' },
+  { token: '--z-drawer', value: '60', use: 'Tiroirs et feuilles' },
+  { token: '--z-tabbar', value: '70', use: 'Barre d\'onglets du mobile' },
+  { token: '--z-pop', value: '1000', use: 'Menus, fenêtres, sélecteur de couleur' },
+  { token: '--z-toast', value: '1100', use: 'Messages' },
 ];
 
 export const SOMMAIRE = [
   { groupe: '', liens: [['intro', 'Bienvenue'], ['principes', 'Principes']] },
-  { groupe: 'Fondations', liens: [['couleurs', 'Couleurs'], ['typo', 'Typographie'], ['verre', 'Verre liquide'], ['formes', 'Rayons & espacements'], ['mouvement', 'Mouvement']] },
+  { groupe: 'Fondations', liens: [['couleurs', 'Couleurs'], ['typo', 'Typographie'], ['verre', 'Verre liquide'], ['formes', 'Rayons & espacements'], ['mouvement', 'Mouvement'], ['icones', 'Icônes']] },
   { groupe: 'Composants', liens: [['boutons', 'Boutons'], ['selecteurs', 'Sélecteurs'], ['champs', 'Champs'], ['cartes', 'Cartes & panneaux'], ['agents', 'Agents & groupes'], ['menus', 'Menus & fenêtres']] },
   { groupe: 'Personnages', liens: [['etats', 'États & expressions']] },
 ] as const;

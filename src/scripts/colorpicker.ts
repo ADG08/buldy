@@ -1,4 +1,5 @@
 import './storage';
+import { icon } from '../components/icons';
 // Sélecteur de couleur en verre liquide. Il remplace la fenêtre du navigateur (impossible à styliser)
 // pour TOUS les <input type="color"> de la page, y compris ceux créés plus tard par le studio.
 // L'input reste la source de vérité : on change sa valeur et on envoie 'input' / 'change',
@@ -40,7 +41,7 @@ function build() {
     <div class="cpick-row">
       <span class="cpick-prev" aria-hidden="true"></span>
       <input class="num cpick-hex" maxlength="7" spellcheck="false" aria-label="Code hexadécimal" />
-      ${'EyeDropper' in window ? '<button type="button" class="icon-btn cpick-eye" title="Pipette" aria-label="Pipette"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10.5 2.5l3 3-1.6 1.6-3-3zM8.9 4.1l3 3-6 6H3v-2.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>' : ''}
+      ${'EyeDropper' in window ? '<button type="button" class="icon-btn cpick-eye" title="Pipette" aria-label="Pipette">' + icon('eyedropper') + '</button>' : ''}
     </div>
     <div class="cpick-sw" role="group" aria-label="Couleurs du design system"></div>
     <div class="cpick-sw cpick-recent" role="group" aria-label="Récentes"></div>`;

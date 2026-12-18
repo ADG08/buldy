@@ -121,3 +121,7 @@ th, td { color: var(--ink-2); }
 .demo-static.dlg { width: 320px; }
 .lib-demo { width: 240px; }
 .lib-demo .lib-current { margin: 0 0 var(--s-2); }
+
+/* Icônes : une vignette par icône du jeu */
+.ico-tile { display: grid; justify-items: center; gap: var(--s-2); min-width: var(--s-16); color: var(--ink); }
+.ico-tile code { font-size: var(--text-label); color: var(--ink-3); }

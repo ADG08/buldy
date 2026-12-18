@@ -1,8 +1,9 @@
 ---
+import { icon as svg } from '../icons';
 // Petit bouton rond. `toggle` replie ou rouvre un panneau du studio ; `edge` le place sur le bord ;
 // `href` en fait un lien (même rendu). Le `title` sert aussi de nom accessible.
-// `icon` : une flèche dessinée en SVG, centrée au pixel près (un caractère comme ⌄ tombe toujours trop bas).
-// `menu` : le bouton ouvre un menu (aria-haspopup), comme le « ⋯ » des agents.
+// `icon` : la flèche du jeu d'icônes, tournée dans le bon sens. Pour une autre icône, mets <Icon> dans le bouton.
+// `menu` : le bouton ouvre un menu (aria-haspopup), comme le bouton « plus » des agents.
 interface Props { title: string; id?: string; toggle?: 'left' | 'right'; edge?: 'left' | 'right'; href?: string; icon?: 'left' | 'right' | 'down' | 'up'; menu?: boolean }
 const { title, id, toggle, edge, href, icon, menu = false } = Astro.props;
 const classes = [edge ? ['edge-btn', edge] : 'icon-btn'];
@@ -14,9 +15,7 @@ const rot = { right: 0, down: 90, left: 180, up: 270 };
 ) : (
   <button type="button" class:list={classes} id={id} data-toggle={toggle} title={title} aria-label={title} aria-haspopup={menu ? 'menu' : undefined} aria-expanded={menu ? 'false' : undefined}>
     {icon ? (
-      <svg class="chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" style={`transform: rotate(${rot[icon]}deg)`}>
-        <path d="M5.75 3.5 10.25 8 5.75 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
+      <span class="ico-rot" style={`transform: rotate(${rot[icon]}deg)`} set:html={svg('chevron')} />
     ) : <slot />}
   </button>
 )}

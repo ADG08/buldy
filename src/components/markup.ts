@@ -6,7 +6,9 @@
 export const esc = (t: unknown) =>
   String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-const CHEV = `<svg class="chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.75 3.5 10.25 8 5.75 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+import { icon } from './icons';
+
+const CHEV = icon('chevron');
 
 export interface LibItemProps { name: string; thumb?: string; on?: boolean; dirty?: boolean }
 /** Vignette d'agent : un bouton pour l'ouvrir, un « ⋯ » pour son menu (renommer, dupliquer, déplacer, exporter, supprimer). */
@@ -14,14 +16,14 @@ export const libItem = ({ name, thumb = '', on, dirty }: LibItemProps) =>
   `<div class="lib-item${on ? ' on' : ''}" draggable="true">` +
   `<button type="button" class="lib-open" title="Ouvrir · F2 : renommer"${on ? ' aria-current="true"' : ''}>` +
   `<img src="${esc(thumb)}" alt="" draggable="false"><span class="name">${dirty ? '<i class="dot" title="Modifié, pas encore mis à jour"></i>' : ''}${esc(name)}</span></button>` +
-  `<button type="button" class="more" aria-haspopup="menu" aria-expanded="false" aria-label="Options de ${esc(name)}">⋯</button></div>`;
+  `<button type="button" class="more" aria-haspopup="menu" aria-expanded="false" aria-label="Options de ${esc(name)}">${icon('more')}</button></div>`;
 
 export interface GroupHeadProps { name: string; count: number; open?: boolean }
 /** En-tête de groupe : il replie ou déplie le groupe ; le « ⋯ » ouvre son menu (renommer, exporter, supprimer). */
 export const groupHead = ({ name, count, open = true }: GroupHeadProps) =>
   `<div class="group-head">` +
   `<button type="button" class="gopen" aria-expanded="${!!open}">${CHEV}<span class="gname">${esc(name)}</span><span class="count">${count}</span></button>` +
-  `<button type="button" class="more" aria-haspopup="menu" aria-expanded="false" aria-label="Options du groupe ${esc(name)}">⋯</button></div>`;
+  `<button type="button" class="more" aria-haspopup="menu" aria-expanded="false" aria-label="Options du groupe ${esc(name)}">${icon('more')}</button></div>`;
 
 export interface StickerProps { kind: 'img' | 'spark'; src?: string; color?: string; s: number; selected?: boolean }
 /** Ligne d'un élément posé sur l'image (icône importée ou étincelle) : aperçu, taille, suppression. */
@@ -31,7 +33,7 @@ export const stickerRow = ({ kind, src, color, s, selected }: StickerProps) =>
   (kind === 'spark' ? `<input type="color" value="${esc(color)}" aria-label="Couleur de l'étincelle">` : '') +
   `</div><input type="range" min="30" max="500" value="${s}" aria-label="Taille de l'élément">` +
   `<input type="number" class="num" min="10" value="${Math.round(s)}" aria-label="Taille de l'élément">` +
-  `<button type="button" class="x" aria-label="Supprimer l'élément">×</button></div>`;
+  `<button type="button" class="x" aria-label="Supprimer l'élément">${icon('close', 14)}</button></div>`;
 
 export interface ChipProps { label: string; color: string }
 /** Pastille de préréglage : une bille de couleur + un nom. */

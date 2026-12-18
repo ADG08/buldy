@@ -1,5 +1,6 @@
 import './storage';
 import { libItem, groupHead, stickerRow, chip, toEl } from '../components/markup';
+import { icon } from '../components/icons';
 import { openMenu, askText, askConfirm, toast } from './ui';
 // Buldy : moteur du studio (chargé par src/pages/index.astro)
 const $ = s => document.querySelector(s);
@@ -494,13 +495,13 @@ function darkBg() {
 /* ---------- micro ---------- */
 const mic = { on: false, level: 0, speaking: false, loud: -9 };
 async function toggleMic(btn) {
-  if (mic.on) { mic.stream.getTracks().forEach(t => t.stop()); mic.ac.close(); mic.on = false; mic.level = 0; btn.classList.remove('active'); btn.textContent = '🎤 Micro'; return; }
+  if (mic.on) { mic.stream.getTracks().forEach(t => t.stop()); mic.ac.close(); mic.on = false; mic.level = 0; btn.classList.remove('active'); btn.innerHTML = `${icon('mic')}<span class="lbl">Micro</span>`; return; }
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     const ac = new AudioContext(), an = ac.createAnalyser(); an.fftSize = 1024;
     ac.createMediaStreamSource(stream).connect(an);
     Object.assign(mic, { on: true, stream, ac, an, buf: new Float32Array(an.fftSize) });
-    btn.classList.add('active'); btn.textContent = '🎤 Micro actif'; requestDraw();
+    btn.classList.add('active'); btn.innerHTML = `${icon('mic')}<span class="lbl">Micro actif</span>`; requestDraw();
   } catch { toast("Impossible d'accéder au micro.", 'error'); }
 }
 function micUpdate(now) {
@@ -607,8 +608,7 @@ function setPlaying(on) {
   player.playing = on;
   if (on) player.t0 = performance.now() / 1000 - player.t;
   const b = $('#playBtn');
-  b.innerHTML = on ? '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9" y="3" width="3" height="10" rx="1" fill="currentColor"/></svg>'
-    : '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>';
+  b.innerHTML = icon(on ? 'pause' : 'play');
   b.setAttribute('aria-label', on ? 'Pause' : 'Lecture'); b.title = (on ? 'Pause' : 'Lecture') + ' (Espace)';
   b.setAttribute('aria-pressed', on);
   requestDraw();
@@ -642,7 +642,7 @@ const perf = (() => {
   const st = { renders: 0, drawMs: [], stamps: [], lastI: -1 };
   const el = document.createElement('aside');
   el.className = 'perf'; el.setAttribute('aria-label', 'Statistiques de performance (temporaire)');
-  el.innerHTML = `<header><b>Perf</b><span>temporaire · ⌘⇧P</span><button type="button" aria-label="Fermer">×</button></header>
+  el.innerHTML = `<header><b>Perf</b><span>temporaire · ⌘⇧P</span><button type="button" aria-label="Fermer">${icon('close', 14)}</button></header>
     <canvas width="232" height="18"></canvas><dl></dl>`;
   document.body.append(el);
   el.hidden = localStorage.getItem('buldy-perf') === 'off';

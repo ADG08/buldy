@@ -1,0 +1,8 @@
+---
+// Une icône du jeu de Buldy (src/components/icons.ts). Décorative : le nom accessible est porté par le bouton.
+import { icon, type IconName } from '../icons';
+interface Props { name: IconName; size?: number; class?: string }
+const { name, size = 16, class: cls = '' } = Astro.props;
+---
+
+<Fragment set:html={icon(name, size, cls)} />
