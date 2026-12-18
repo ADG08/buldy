@@ -8,6 +8,7 @@ import Demo from '../components/docs/Demo.astro';
 import CardHead from '../components/ui/CardHead.astro';
 import Button from '../components/ui/Button.astro';
 import IconButton from '../components/ui/IconButton.astro';
+import Icon from '../components/ui/Icon.astro';
 import Seg from '../components/ui/Seg.astro';
 import Slider from '../components/ui/Slider.astro';
 import ColorField from '../components/ui/ColorField.astro';
@@ -21,7 +22,8 @@ import TokenTile from '../components/docs/TokenTile.astro';
 import Usage from '../components/docs/Usage.astro';
 import DocTable from '../components/docs/DocTable.astro';
 import { SEG, ETATS, EXPRESSIONS } from '../data/studio';
-import { ENCRE, PAPIER, TEINTES, ROLES, TYPO, RAYONS, ESPACEMENTS, MISE_EN_PAGE, ELEVATIONS, EFFETS, DUREES, SOMMAIRE } from '../data/tokens';
+import { ENCRE, PAPIER, TEINTES, ROLES, TYPO, RAYONS, ESPACEMENTS, MISE_EN_PAGE, ELEVATIONS, EFFETS, DUREES, SOMMAIRE, SUPERPOSITION } from '../data/tokens';
+import { ICON_NAMES } from '../components/icons';
 
 const code = (t: string) => `<code>${t}</code>`;
 // vignettes d'exemple (SVG) pour les démos d'agents
@@ -41,7 +43,7 @@ const THUMB_CIEL = svg('<rect width="100" height="100" fill="#0a95ff"/><circle c
           </PanelSection>
         ))}
       </nav>
-      <Button href="/" class="back">← Retour au studio</Button>
+      <Button href="/" class="back"><Icon name="back" />Retour au studio</Button>
     </Card>
 
     <Card as="main" class="ds-main">
@@ -169,6 +171,8 @@ const THUMB_CIEL = svg('<rect width="100" height="100" fill="#0a95ff"/><circle c
           <p><code>--s-1</code> entre une pastille et son rail · <code>--s-2</code> entre deux boutons, deux lignes de slider · <code>--s-3</code> entre un titre et son contenu · <code>--s-4</code> entre deux sections d'un panneau · <code>--s-16</code> entre deux sections de cette page.</p>
           <h3>Mise en page</h3>
           <DocTable head={['Token', 'Valeur', 'Pour quoi']} rows={MISE_EN_PAGE.map((m) => [code(m.token), m.value, m.use])} />
+          <h3>Superposition</h3>
+          <DocTable head={['Token', 'Valeur', 'Pour quoi']} rows={SUPERPOSITION.map((m) => [code(m.token), m.value, m.use])} />
           <Usage
             faire={['Un token --s-*, --gap-app ou --pad-card.', 'Les coins emboîtés en calc().', 'La même marge intérieure pour toutes les cartes.']}
             eviter={['5, 7, 9, 14, 18 px… : arrondis au pas le plus proche.', 'Un arrondi recopié à la main.', 'Une marge différente pour une seule carte.']}
@@ -188,6 +192,17 @@ const THUMB_CIEL = svg('<rect width="100" height="100" fill="#0a95ff"/><circle c
           <p>La pastille s'écrase un peu en arrivant (animation <code>goo</code>, durée <code>--dur-slow</code>).</p>
           <h3>Réduire les animations</h3>
           <p>Si la personne a activé « Réduire les animations » sur son appareil, les trois durées passent à 0,01 s et le fond s'arrête. Le personnage continue de bouger : c'est le contenu, et l'aperçu doit montrer le vrai GIF.</p>
+        </DocSection>
+
+        <DocSection id="icones" title="Icônes" lead="Un seul jeu d'icônes, dessiné en SVG sur une grille de 16 px, avec un trait de 1,6 aux bouts arrondis. Elles prennent la couleur du texte.">
+          <Demo class="wide">
+            {ICON_NAMES.map((n) => <div class="ico-tile"><Icon name={n} size={20} /><code>{n}</code></div>)}
+          </Demo>
+          <p>Dans Astro : <code>&lt;Icon name="dice" /&gt;</code>. Dans le HTML créé en JavaScript : <code>icon('dice')</code>, depuis <code>src/components/icons.ts</code>. L'icône est décorative : le nom lu par les lecteurs d'écran est sur le bouton (<code>aria-label</code>).</p>
+          <Usage
+            faire={['Une icône du jeu, à --icon (16 px).', 'Un aria-label sur le bouton qui la porte.', 'Une nouvelle icône ajoutée à icons.ts, sur la même grille.']}
+            eviter={['Un emoji (🎲, 🎤) : son dessin change selon le système.', 'Un caractère (×, ⋯, ◐) : il se centre mal.', 'Un SVG recopié dans une page.']}
+          />
         </DocSection>
 
         <DocSection id="boutons" title="Boutons" lead="Des capsules de verre clair, avec un bord lumineux et de l'épaisseur. Un seul bouton en verre irisé par zone, pour l'action la plus importante.">
@@ -224,7 +239,7 @@ const THUMB_CIEL = svg('<rect width="100" height="100" fill="#0a95ff"/><circle c
           </Demo>
           <p>Deux hauteurs seulement : <code>--ctl-md</code> (36 px) partout, <code>--ctl-sm</code> (28 px) pour les listes serrées (éléments, groupes, champs numériques). Les boutons ronds font aussi 36 px.</p>
           <h3>Barre d'outils</h3>
-          <Demo><div class="topbar full"><div class="tool-group"><Button>🎲 Aléatoire</Button><Button>🎤 Micro</Button></div><span class="grow"></span><Button variant="primary">Exporter</Button></div></Demo>
+          <Demo><div class="topbar full"><div class="tool-group"><Button><Icon name="dice" />Aléatoire</Button><Button><Icon name="mic" />Micro</Button></div><span class="grow"></span><Button variant="primary">Exporter</Button></div></Demo>
           <p>Dans une barre d'outils, tous les contrôles ont la même hauteur, y compris les menus, qui prennent aussi la forme capsule. On regroupe les actions qui vont ensemble (<code>.tool-group</code>) : créer à gauche, exporter à droite. Une seule action par intention : un bouton « Exporter » ouvre une fenêtre avec tous les réglages, plutôt qu'un bouton par format.</p>
           <DocTable
             head={['Variante', 'Composant', "Quand l'utiliser"]}

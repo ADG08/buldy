@@ -10,6 +10,7 @@ import Check from '../components/ui/Check.astro';
 import Button from '../components/ui/Button.astro';
 import FileButton from '../components/ui/FileButton.astro';
 import IconButton from '../components/ui/IconButton.astro';
+import Icon from '../components/ui/Icon.astro';
 import { SEG } from '../data/studio';
 ---
 
@@ -133,17 +134,17 @@ import { SEG } from '../data/studio';
         <div class="topbar">
           <div class="brand"><span class="orb"></span><span class="name">Buldy</span> <small>studio</small></div>
           <div class="tool-group">
-            <Button id="random" title="Personnage aléatoire" aria-label="Aléatoire">🎲<span class="lbl"> Aléatoire</span></Button>
-            <Button id="micBtn" title="Le personnage écoute, puis parle quand tu parles" aria-label="Micro">🎤<span class="lbl"> Micro</span></Button>
+            <Button id="random" title="Personnage aléatoire" aria-label="Aléatoire"><Icon name="dice" /><span class="lbl">Aléatoire</span></Button>
+            <Button id="micBtn" title="Le personnage écoute, puis parle quand tu parles" aria-label="Micro"><Icon name="mic" /><span class="lbl">Micro</span></Button>
           </div>
           <div class="tool-group">
-            <button type="button" class="icon-btn" id="undoBtn" title="Annuler (⌘Z / Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 2.5 7 6 10.5M3 7h6.5a3.5 3.5 0 0 1 0 7H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" class="icon-btn" id="redoBtn" title="Rétablir (⌘⇧Z / Ctrl+Y)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 13.5 7 10 10.5M13 7H6.5a3.5 3.5 0 0 0 0 7H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="icon-btn" id="undoBtn" title="Annuler (⌘Z / Ctrl+Z)" aria-label="Annuler" disabled><Icon name="undo" /></button>
+            <button type="button" class="icon-btn" id="redoBtn" title="Rétablir (⌘⇧Z / Ctrl+Y)" aria-label="Rétablir" disabled><Icon name="redo" /></button>
           </div>
           <span class="grow"></span>
           <Button variant="primary" id="exportOpen" title="Exporter en PNG, GIF ou vidéo (⌘E)">Exporter</Button>
-          <button type="button" class="icon-btn kbd-btn" id="keysBtn" title="Raccourcis clavier (?)" aria-label="Raccourcis clavier">?</button>
-          <IconButton href="/design-system" title="Design system">◐</IconButton>
+          <button type="button" class="icon-btn kbd-btn" id="keysBtn" title="Raccourcis clavier (?)" aria-label="Raccourcis clavier"><Icon name="help" /></button>
+          <IconButton href="/design-system" title="Design system"><Icon name="swatch" /></IconButton>
         </div>
         <div class="stagebox" id="stagebox">
           <div class="canvas-wrap" id="canvasWrap"><canvas id="c" width="1000" height="1000"></canvas></div>
@@ -168,7 +169,7 @@ import { SEG } from '../data/studio';
       <CardHead title="Agents" small="/ Groupes" toggle="right" />
       <div class="lib-top">
         <input type="search" class="text-input" id="libSearch" placeholder="Rechercher" aria-label="Rechercher un agent" autocomplete="off" />
-        <IconButton id="libMenu" title="Plus d'options" menu>⋯</IconButton>
+        <IconButton id="libMenu" title="Plus d'options" menu><Icon name="more" /></IconButton>
         <input type="file" id="jsonImport" accept=".json,application/json" multiple hidden />
       </div>
       <div class="lib-current" id="libCurrent">
@@ -198,7 +199,7 @@ import { SEG } from '../data/studio';
   <form method="dialog">
     <header class="dlg-head">
       <h2 id="keysTitle">Raccourcis</h2>
-      <button class="icon-btn" value="cancel" aria-label="Fermer" title="Fermer (Échap)">×</button>
+      <button class="icon-btn" value="cancel" aria-label="Fermer" title="Fermer (Échap)"><Icon name="close" /></button>
     </header>
     <dl class="keys">
       <dt><kbd>⌘</kbd><kbd>Z</kbd></dt><dd>Annuler</dd>
@@ -221,7 +222,7 @@ import { SEG } from '../data/studio';
   <form method="dialog">
     <header class="dlg-head">
       <h2 id="expTitle">Exporter</h2>
-      <button class="icon-btn" value="cancel" aria-label="Fermer" title="Fermer (Échap)">×</button>
+      <button class="icon-btn" value="cancel" aria-label="Fermer" title="Fermer (Échap)"><Icon name="close" /></button>
     </header>
     <div class="exp-body">
       <div class="exp-preview">
