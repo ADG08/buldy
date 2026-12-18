@@ -1,0 +1,8 @@
+[tools]
+ruby = "4.0.10"
+
+[env]
+PGHOST = "localhost"
+PGPORT = "5433"
+PGUSER = "buldy"
+PGPASSWORD = "buldy"

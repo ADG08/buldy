@@ -7,7 +7,7 @@ import astro from 'eslint-plugin-astro';
 import globals from 'globals';
 
 export default defineConfig(
-  { ignores: ['dist/', '.astro/', 'node_modules/', 'playwright-report/', 'test-results/'] },
+  { ignores: ['api/', 'dist/', '.astro/', 'node_modules/', 'playwright-report/', 'test-results/'] },
   {
     files: ['**/*.{js,mjs,ts,astro}'],
     extends: [js.configs.recommended, tseslint.configs.recommended],
