@@ -40,5 +40,14 @@ module BuldyApi
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
+
+    # Adresse du studio : retour après la connexion, et seule origine autorisée par CORS.
+    config.x.studio_url = ENV.fetch("STUDIO_URL", "http://localhost:4321")
+
+    # Une API n'a ni cookies ni session par défaut. La connexion en a besoin :
+    # la session garde le jeton anti-CSRF d'OmniAuth, un cookie signé garde la session.
+    config.session_store :cookie_store, key: "_buldy_session", same_site: :lax
+    config.middleware.use ActionDispatch::Cookies
+    config.middleware.use config.session_store, config.session_options
   end
 end
