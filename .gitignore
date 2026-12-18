@@ -27,3 +27,7 @@ pnpm-debug.log*
 # éditeurs et outils locaux
 .vscode/
 .claude/
+
+# tests
+playwright-report/
+test-results/

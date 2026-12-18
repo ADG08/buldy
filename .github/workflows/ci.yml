@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Une nouvelle poussée sur la même branche annule la vérification en cours.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# Astro ne doit pas envoyer de télémétrie depuis la CI (recommandé par sa doc).
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+jobs:
+  qualite:
+    name: Lint, types et build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check
+      - run: npm run build
+
+  tests:
+    name: Tests Playwright
+    runs-on: ubuntu-latest
+    timeout-minutes: 15   # au-dessus du globalTimeout de Playwright (10 min)
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Rapport des tests
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapport-playwright
+          path: playwright-report/
+          retention-days: 14
+
+  securite:
+    name: Sécurité
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # bloque sur une faille élevée ou critique dans les dépendances
+      - name: Audit des dépendances
+        run: npm audit --audit-level=high
+      # cherche des secrets (clés, mots de passe) dans tout l'historique
+      - name: Recherche de secrets
+        env:
+          GITLEAKS: 8.24.3
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS}/gitleaks_${GITLEAKS}_linux_x64.tar.gz" | tar xz gitleaks
+          ./gitleaks git . --redact --no-banner --verbose

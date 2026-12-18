@@ -8,7 +8,8 @@
 
 ## Comment vérifier
 
-- [ ] `npm run build` passe
+- [ ] La CI passe (lint, types, build, tests, sécurité)
+- [ ] Un test Playwright couvre le changement (si c'est un comportement)
 - [ ] Studio vérifié sur ordinateur, tablette et mobile (si l'interface change)
 - [ ] Design system à jour (si un composant ou un token change)
 
