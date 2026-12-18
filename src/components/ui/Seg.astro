@@ -14,6 +14,6 @@ const { options = [], k, id, value, local = false, class: className } = Astro.pr
 ---
 
 <div class:list={['seg', className]} data-k={k} id={id} data-local={local ? '' : undefined}>
-  {options.map((o) => <button type="button" data-v={o.v} class:list={{ on: o.v === value }} aria-pressed={String(o.v === value)}>{o.label}</button>)}
+  {options.map((o) => <button type="button" data-v={o.v} class:list={{ on: o.v === value }} aria-pressed={o.v === value ? 'true' : 'false'}>{o.label}</button>)}
   <slot />
 </div>

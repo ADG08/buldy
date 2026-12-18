@@ -10,6 +10,12 @@ Studio pour créer de petits personnages en verre aux yeux animés, et les expor
 | `npm run dev`     | Serveur local sur `http://localhost:4321`      |
 | `npm run build`   | Génère le site statique dans `./dist/`         |
 | `npm run preview` | Affiche la version générée avant de la publier |
+| `npm run lint`    | Vérifie le code (ESLint)                       |
+| `npm run check`   | Vérifie les types (Astro et TypeScript)        |
+| `npm test`        | Tests Playwright sur ordinateur, tablette et mobile |
+| `npm run test:ui` | Les mêmes tests, dans l'interface de Playwright |
+
+Avant le premier `npm test` : `npx playwright install chromium`.
 
 Node 22.23.4 ou plus récent (version paire).
 
@@ -42,6 +48,10 @@ src/
   styles/
     global.css             tokens (:root) et styles des composants
     docs.css               mise en page de la doc
+tests/                     tests Playwright (studio, mise en page, design system)
+.github/
+  workflows/ci.yml         vérifications de chaque PR
+  dependabot.yml           mises à jour des dépendances
 ```
 
 ## Ajouter un composant
@@ -64,3 +74,13 @@ src/
 | `chore/…`     | dépendances, configuration             |
 
 Une PR = un sujet. Elle dit ce qui change, pourquoi, et comment le vérifier (modèle dans `.github/pull_request_template.md`). On fusionne en *squash* pour garder un historique lisible.
+
+Chaque PR passe trois vérifications (`.github/workflows/ci.yml`) :
+
+| Vérification          | Ce qu'elle fait                                                          |
+| :-------------------- | :----------------------------------------------------------------------- |
+| Lint, types et build  | `npm run lint`, `npm run check`, `npm run build`                          |
+| Tests Playwright      | le site construit, testé sur trois tailles d'écran ; rapport joint si échec |
+| Sécurité              | `npm audit` (bloque sur une faille élevée) et recherche de secrets dans l'historique |
+
+Dependabot ouvre chaque lundi une PR groupée pour les dépendances.

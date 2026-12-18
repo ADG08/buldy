@@ -76,7 +76,7 @@ function build() {
   hex.addEventListener('change', remember);
   el.querySelector('.cpick-eye')?.addEventListener('click', async () => {
     try {
-      const { sRGBHex } = await new (window as any).EyeDropper().open();
+      const { sRGBHex } = await new (window as unknown as { EyeDropper: new () => { open(): Promise<{ sRGBHex: string }> } }).EyeDropper().open();
       hsv = hex2hsv(sRGBHex); commit(); remember();
     } catch { /* annulé */ }
   });

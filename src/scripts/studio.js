@@ -82,7 +82,7 @@ function save() {
     try { localStorage.setItem('buldy-studio', JSON.stringify(S)); }
     catch { // quota : on sauve sans les images
       const lite = clone(S); lite.bg.src = null; lite.stickers = lite.stickers.filter(s => s.kind !== 'img');
-      try { localStorage.setItem('buldy-studio', JSON.stringify(lite)); } catch {}
+      try { localStorage.setItem('buldy-studio', JSON.stringify(lite)); } catch { /* stockage plein : l'état reste en mémoire */ }
     }
   }, 300);
 }
@@ -97,7 +97,7 @@ S.stickers.forEach(st => st.src && loadImg(st.id, st.src));
 const HIST_MAX = 100;
 let hist = [], histIdx = -1, histT = 0, histMute = false;
 const snap = o => Array.isArray(o) ? o.map(snap) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, snap(v)])) : o;
-const sig = o => JSON.stringify(o, (k, v) => typeof v === 'string' && v.length > 2000 ? `#img:${v.length}:${v.slice(-48)}` : v);
+const sig = o => JSON.stringify(o, (_k, v) => typeof v === 'string' && v.length > 2000 ? `#img:${v.length}:${v.slice(-48)}` : v);
 function histCommit() {
   clearTimeout(histT); histT = 0;
   const s = sig(S);
@@ -168,7 +168,7 @@ function drawBg(c) {
   }
 }
 
-function geom(ph, live) {
+function geom(ph) {
   const R = 200 * S.size, a = S.anim;
   const bob = Math.sin(TAU * ph) * 16 * a.float * S.size;
   const br = Math.sin(TAU * ph * 2) * 0.03 * a.breathe;
@@ -526,7 +526,7 @@ function draw(c, W, t, live, opt = {}) {
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, W); c.scale(K, K);
   framePath(c); c.clip();
 
-  const g = geom(ph, live), h = g.head;
+  const g = geom(ph), h = g.head;
   const pose = currentPose(tt, h, ph, live);
   const expr = pose.expr;
   h.r *= 1 + pose.pulse * .035;
@@ -979,7 +979,7 @@ async function runExport() {
         if (i % 4 === 0) { progress(i / n * .85); await sleep(0); }
       }
       progress(.9); go.textContent = 'Compression…'; await sleep(30);
-      await saveFile(encodeGIF(frames, W, W, Math.round(100 / fps)), file = name + '.gif');
+      await saveFile(window.encodeGIF(frames, W, W, Math.round(100 / fps)), file = name + '.gif');
     } else {
       const mime = ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
       if (!mime) { toast("L'enregistrement vidéo n'est pas pris en charge par ce navigateur.", 'error'); return; }
