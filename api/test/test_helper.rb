@@ -1,6 +1,10 @@
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
+require_relative "test_helpers/session_test_helper"
+
+# OmniAuth ne contacte ni GitHub ni Google : POST /auth/:provider renvoie directement vers le callback.
+OmniAuth.config.test_mode = true
 
 module ActiveSupport
   class TestCase

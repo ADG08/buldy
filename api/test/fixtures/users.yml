@@ -1,0 +1,7 @@
+ada:
+  email_address: ada@example.com
+  name: Ada
+
+linus:
+  email_address: linus@example.com
+  name: Linus

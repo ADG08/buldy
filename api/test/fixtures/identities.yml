@@ -1,0 +1,9 @@
+ada_github:
+  user: ada
+  provider: github
+  uid: "1001"
+
+linus_google:
+  user: linus
+  provider: google_oauth2
+  uid: "2002"

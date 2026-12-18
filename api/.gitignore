@@ -24,3 +24,6 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+
+# clés locales (GitHub, Google) : mise.local.toml, jamais dans git
+mise.local.toml
