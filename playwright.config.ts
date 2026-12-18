@@ -9,6 +9,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: CI,
   retries: CI ? 1 : 0,
+  workers: CI ? 1 : undefined,   // recommandé par Playwright en CI : des résultats stables
+  globalTimeout: CI ? 10 * 60_000 : undefined,   // arrête avant le job, pour que le rapport sorte quand même
   reporter: CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,

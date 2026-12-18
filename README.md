@@ -80,7 +80,7 @@ Chaque PR passe trois vérifications (`.github/workflows/ci.yml`) :
 | Vérification          | Ce qu'elle fait                                                          |
 | :-------------------- | :----------------------------------------------------------------------- |
 | Lint, types et build  | `npm run lint`, `npm run check`, `npm run build`                          |
-| Tests Playwright      | le site construit, testé sur trois tailles d'écran ; rapport joint si échec |
+| Tests Playwright      | le site construit, testé sur trois tailles d'écran ; rapport joint à chaque passage |
 | Sécurité              | `npm audit` (bloque sur une faille élevée) et recherche de secrets dans l'historique |
 
 Dependabot ouvre chaque lundi une PR groupée pour les dépendances.
