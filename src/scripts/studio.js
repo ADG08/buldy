@@ -9,8 +9,9 @@ let K = 1;                 // échelle pixels / unités (pour shadowBlur & filte
 const cv = $('#c'), ctx = cv.getContext('2d');
 
 /* ---------- état ---------- */
+const CX = 500, CY = 520;   // le personnage est toujours centré dans l'image
 const BASE = {
-  shape: 'avatar', material: 'brillant', color: '#1f5cff', accent: '#c9f4ff', size: 1, x: 500, y: 520,
+  shape: 'avatar', material: 'brillant', color: '#1f5cff', accent: '#c9f4ff', size: 1,
   eyes: { style: 'pilule', color: '#0b1a4a', size: 1, w: 1, h: 1, spacing: 1, height: 0, highlight: true, glow: false },
   faceSize: 1, mouth: false, mouthSize: 1, mouthPos: 1, expression: 'neutre', look: 'souris',
   gaze: { speed: 1, count: 5, amp: 1 }, etat: 'repos',
@@ -58,6 +59,7 @@ function migrate(o) {
   // avant, le visage grandissait avec la boule : on garde le même rendu
   if (o && o.faceSize === undefined && o.size != null) o.faceSize = o.size;
   if (o) delete o.emo;   // les formes émotives n'existent plus : le contour se règle à la main
+  if (o) { delete o.x; delete o.y; }   // le personnage ne se déplace plus : il reste centré
   // la timeline (et l'ancienne « séquence d'expressions ») n'existe plus : on ouvre sur sa première étape
   if (o && Array.isArray(o.timeline)) {
     const st = o.timeline[0];
@@ -92,7 +94,7 @@ S.stickers.forEach(st => st.src && loadImg(st.id, st.src));
 
 /* ---------- annuler / rétablir ----------
    Chaque changement entre dans l'historique 400 ms après le dernier geste : glisser un slider
-   ou déplacer le personnage compte pour une seule étape. 100 étapes au plus. Les images (fond, éléments)
+   ou un élément compte pour une seule étape. 100 étapes au plus. Les images (fond, éléments)
    ne sont pas recopiées à chaque étape : toutes les étapes partagent la même chaîne. */
 const HIST_MAX = 100;
 let hist = [], histIdx = -1, histT = 0, histMute = false;
@@ -174,10 +176,10 @@ function geom(ph, live) {
   const br = Math.sin(TAU * ph * 2) * 0.03 * a.breathe;
   if (S.shape === 'avatar') return {
     R, bob,
-    head: { x: S.x, y: S.y - R * .45 + bob, r: R * .6, sx: 1, sy: 1 },
-    body: { x: S.x, y: S.y + R * 1.5 + bob * .4, rx: R * 1.38 * (1 + br), ry: R * 1.28 * (1 - br) }
+    head: { x: CX, y: CY - R * .45 + bob, r: R * .6, sx: 1, sy: 1 },
+    body: { x: CX, y: CY + R * 1.5 + bob * .4, rx: R * 1.38 * (1 + br), ry: R * 1.28 * (1 - br) }
   };
-  return { R, bob, head: { x: S.x, y: S.y + bob, r: R, sx: 1 + br, sy: 1 - br } };
+  return { R, bob, head: { x: CX, y: CY + bob, r: R, sx: 1 + br, sy: 1 - br } };
 }
 
 // points du contour + jusqu'où il s'étend (pour que la lumière couvre aussi les pointes et les coins)
@@ -534,12 +536,12 @@ function draw(c, W, t, live, opt = {}) {
 
   drawBg(c);
   if (S.shadow && S.shape !== 'avatar') {
-    const gy = S.y + g.R * 1.22, k = 1 - g.bob / (g.R * 2.5);
-    const sg = c.createRadialGradient(S.x, gy, 0, S.x, gy, g.R * .8 * k);
+    const gy = CY + g.R * 1.22, k = 1 - g.bob / (g.R * 2.5);
+    const sg = c.createRadialGradient(CX, gy, 0, CX, gy, g.R * .8 * k);
     const dark = S.bg.type === 'uni' && rgb(S.bg.c1).reduce((a, b) => a + b) < 200;
     sg.addColorStop(0, dark ? rgba(S.color, .35) : 'rgba(0,0,0,.18)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
     c.save(); c.translate(0, gy); c.scale(1, .18); c.translate(0, -gy);
-    c.fillStyle = sg; c.fillRect(S.x - g.R, gy - g.R, g.R * 2, g.R * 2); c.restore();
+    c.fillStyle = sg; c.fillRect(CX - g.R, gy - g.R, g.R * 2, g.R * 2); c.restore();
   }
   if (g.body) shade(c, () => { c.beginPath(); c.ellipse(g.body.x, g.body.y, g.body.rx, g.body.ry, 0, 0, TAU); }, g.body.x, g.body.y, g.body.rx, ph);
   const cont = contour(h, ph);
@@ -585,8 +587,8 @@ function requestDraw() { needDraw = true; if (!rafId) rafId = requestAnimationFr
 function invalidate() { try { requestDraw(); } catch { /* appelé avant l'initialisation de la lecture */ } }
 function render(now) {
   const W = cv.width, t0 = performance.now(); // PERF
-  // le micro et le glisser suivent le temps réel ; sinon on cale l'instant sur une image de la boucle (24 i/s)
-  const live = mic.on || (drag && drag.char), n = nFrames(), i = Math.floor(player.t / loopDur() * n) % n;
+  // le micro suit le temps réel ; sinon on cale l'instant sur une image de la boucle (24 i/s)
+  const live = mic.on, n = nFrames(), i = Math.floor(player.t / loopDur() * n) % n;
   draw(ctx, W, live ? player.t : i / n * loopDur(), true, { clock: now / 1000 });
   perf.drawn(performance.now() - t0, live ? -1 : i); // PERF
 }
@@ -695,16 +697,9 @@ const mouse = { x: 500, y: 500, in: false };
 let drag = null;
 const toLocal = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * N, y: (e.clientY - r.top) / r.height * N }; };
 function hitSticker(p) { for (let i = S.stickers.length - 1; i >= 0; i--) { const st = S.stickers[i]; if (Math.abs(p.x - st.x) < st.s / 2 + 6 && Math.abs(p.y - st.y) < st.s / 2 + 6) return st; } return null; }
-function hitChar(p) {
-  const g = geom(0, false), h = g.head;
-  if (Math.hypot(p.x - h.x, p.y - h.y) < h.r * 1.05) return true;
-  if (g.body) return ((p.x - g.body.x) / g.body.rx) ** 2 + ((p.y - g.body.y) / g.body.ry) ** 2 < 1;
-  return false;
-}
 cv.addEventListener('pointerdown', e => {
   const p = toLocal(e), st = hitSticker(p);
   if (st) { drag = { t: st, ox: p.x - st.x, oy: p.y - st.y, moved: false }; selected = st.id; renderStickers(); }
-  else if (hitChar(p)) drag = { t: S, ox: p.x - S.x, oy: p.y - S.y, moved: false, char: true };
   else { selected = null; renderStickers(); }
   if (drag) { cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); }
   requestDraw();
@@ -713,12 +708,11 @@ cv.addEventListener('pointermove', e => {
   const p = toLocal(e); mouse.x = p.x; mouse.y = p.y; mouse.in = true;
   if (drag) {
     drag.t.x = Math.round(p.x - drag.ox); drag.t.y = Math.round(p.y - drag.oy); drag.moved = true; requestDraw();
-    if (drag.char) document.querySelectorAll('[data-k="x"], [data-k="y"]').forEach(el => { el.value = S[el.dataset.k]; });   // les sliders suivent le glisser
   }
   eyesFollow();
 });
 cv.addEventListener('pointerup', () => {
-  if (drag) { if (drag.char) { S.x = Math.max(0, Math.min(1000, S.x)); S.y = Math.max(0, Math.min(1000, S.y)); } sync(); save(); }
+  if (drag) { sync(); save(); }
   drag = null; cv.classList.remove('drag');
   requestDraw();
 });
@@ -836,7 +830,6 @@ $('#random').addEventListener('click', () => {
   S.color = hsl(hue, rnd(55, 100, 0), rnd(30, 68, 0));
   S.accent = chance(.7) ? hsl(hue + rnd(-60, 60, 0), 100, rnd(80, 94, 0)) : '#ffffff';
   S.size = S.shape === 'avatar' ? rnd(.8, 1) : rnd(.6, 1.05);
-  S.x = 500; S.y = 520;
   // contour : une « famille » par tirage, la moitié du temps une forme simple
   const C = S.contour = { ...BASE.contour };
   const fam = pick(['simple', 'simple', 'simple', 'polygone', 'pointes', 'bosses', 'etoile', 'molle']);
@@ -1243,9 +1236,6 @@ const keysDlg = $('#keysDlg');
 $('#undoBtn').addEventListener('click', undo);
 $('#redoBtn').addEventListener('click', redo);
 $('#keysBtn').addEventListener('click', () => keysDlg.showModal());
-$('#centerBtn').addEventListener('click', () => centerChar());
-function centerChar() { S.x = 500; S.y = 520; sync(); save(); toast('Personnage recentré'); }
-cv.addEventListener('dblclick', e => { if (hitChar(toLocal(e))) centerChar(); });
 document.addEventListener('keydown', e => {
   const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase(), inDialog = document.querySelector('dialog[open]');
   if (mod && !e.altKey) {
@@ -1259,7 +1249,6 @@ document.addEventListener('keydown', e => {
   if (e.altKey || inDialog || typing(e.target) || e.target.closest?.('select')) return;
   if (e.key === '?') { e.preventDefault(); keysDlg.showModal(); return; }
   if (k === 'r') { e.preventDefault(); $('#random').click(); return; }
-  if (k === 'c') { e.preventDefault(); centerChar(); return; }
   if (/^[1-4]$/.test(e.key)) { S.etat = Object.keys(ETATS)[+e.key - 1]; sync(); save(); return; }
   if (e.key === '[') { togglePanel('left'); return; }
   if (e.key === ']') { togglePanel('right'); return; }
