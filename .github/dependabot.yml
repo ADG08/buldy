@@ -9,6 +9,12 @@ updates:
     groups:
       dependances:
         patterns: ['*']
+    ignore:
+      # TypeScript suit ce qu'accepte @astrojs/check ; @types/node suit la version de Node du projet (24)
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: /
